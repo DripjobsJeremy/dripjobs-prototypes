@@ -2,6 +2,11 @@
 
 Append a short entry after any session with a real design or scope decision. Newest entries at the top. Keep each entry to 2 to 4 lines: what was decided, why, and any open question left for Jeremy.
 
+## [2026-11-30] Hub: re-synced #protoGrid statuses and tags to ClickUp
+- Decision: Rechecked all 22 ClickUp-linked cards: 15 unchanged, 7 updated. Status: Text Messages Disabled Banner to In Review, Proposal Social Proof Banner to In Progress, Job Costing Filter and Totals by Salesperson to In QA Testing (ClickUp "testing complete"). 🎯 badge added to Notifications UX Refresh, Package Templates, and Job Costing Filter by Salesperson, and removed from Prod Rates Item Product Type and Jobs Schedule Crew Leveling, whose tickets no longer carry the bare 🎯 tag.
+- Why: Direct request. The 🎯 badge follows the bare 🎯 tag only (not "🎯 focus"), matching the current hub and the Roadmap rule.
+- Open question: None of the remaining cards is Pushed to Production, so no cards were removed. 4 cards have no ClickUp link and were not checked.
+
 ## [2026-11-24] Release Notes | November 2026 (preliminary): added to hub, sourced from ClickUp
 - Decision: Built `release-notes-november-2026/` (index.html + Release_Notes_November_2026.md) as a preliminary page marked "(Preliminary)", current through Nov 23, and added its card after October. Content compiled from ClickUp tickets Pushed to Production in November (29 tickets, 6 release dates: Nov 2, 5, 9, 12, 19, 23): 21 entries kept. Excluded internal-only items (Role Departments tooling, company update log cleanup, Google Calendar alert-noise cleanup, two code cleanup tickets) and single-account or no-outcome investigations (ColorWheel Zap history, Stripe reconnect error, Metrics acceptance count mismatch). Business Entity Records is described without naming individual profile tabs, since the ticket marks some as fast-follow. The Paint Pro rate source is not named.
 - Why: Direct request for an early November update. Same ClickUp-sourcing and exclusion rules as June through October. Upcoming (Thumbtack, Per-Package Discounts, Job Costing Export to Spreadsheet) and Coming Soon (Invoice Reminders) come from in-flight customer-facing tickets; Business Entity, Description Only, and Job Costing UI Refresh moved from Upcoming to full entries since they shipped.
