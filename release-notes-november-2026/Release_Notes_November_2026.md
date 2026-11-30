@@ -1,12 +1,17 @@
-# DripJobs Product Release Notes | November 2026 (Preliminary)
+# DripJobs Product Release Notes | November 2026
 
-**Period:** November 1 – November 23, 2026 (preliminary, updated as the month closes)
-**Releases:** 6 deployments so far
-**Improvements:** 21 updates so far
+**Period:** November 1 – November 30, 2026
+**Releases:** 7 deployments
+**Improvements:** 25 updates
 
 ---
 
-## 📄 Proposals & Proposal Builder (6 updates)
+## 📄 Proposals & Proposal Builder (7 updates)
+
+### Customers Can Now See Change Request Status and Response Notes (Nov 25)
+**What changed:** Fixed an issue where the customer-facing proposal did not show what happened to a change request. Under Review Previous Requests on the proposal link, customers now see the current status of each change request, such as confirmed, resolved, or rejected, along with any customer-visible response note. This shows whether or not an email or text was sent, and after a refresh or on another device. Internal-only notes stay hidden.
+**Why it matters:** Customers can check that their change request was handled without calling you.
+**Action needed:** None, use the Allow Customer Change Requests setting as before.
 
 ### Category and Substrate Order Is Now Kept When Adding an Area (Nov 19)
 **What changed:** Fixed an issue where the order you pick categories and substrates in when adding an Interior or Exterior Area, for example Doors, Ceiling, Walls, was re-sorted after you clicked Next. The order you chose is now kept through Next and in the saved Area.
@@ -59,7 +64,12 @@
 
 ---
 
-## 📱 Pipeline & Mobile (2 updates)
+## 📱 Pipeline & Mobile (3 updates)
+
+### Removed Salespeople No Longer Stay Assigned After a Role Change (Nov 25)
+**What changed:** Fixed an issue where a user who was changed to a role that is not a salesperson could stay assigned as the salesperson on deals and carry over onto new proposals. Command Center, Deal Details, the New Proposal window, and the saved proposal now agree, and saving a proposal with a blank salesperson no longer quietly assigns the former salesperson.
+**Why it matters:** Your proposals and deals are not credited or routed to a team member who is no longer a salesperson.
+**Action needed:** None
 
 ### New: Business Records for Commercial Accounts (Nov 19)
 **What changed:** You can now create a Business as its own record, with a required Legal Name and optional DBA, email, phone, industry, and addresses, and associate several Contacts with it, one of them marked Primary. A new Businesses item in the Sales menu leads to a tabbed Business profile that brings together the activity tied to that business. You can create or choose a Business from New Lead, New Appointment, New Proposal, and Create Invoice, see Business icons on pipeline cards and calendar tiles, and turn on a Show Business toggle on the Contact List. A Business with open deals, invoices, or jobs can be archived but not deleted.
@@ -87,7 +97,17 @@
 
 ---
 
-## 🔌 Integrations (3 updates)
+## 🔌 Integrations (5 updates)
+
+### New: Zapier "Change Order Accepted" Trigger (Nov 25)
+**What changed:** A new public Zapier trigger fires once whenever a change order is accepted, whether the customer signed it online or in person or a user marked it accepted without a signature. It sends the change order totals, who accepted it and how, the original proposal reference, deal and customer details, and its line items, areas, and substrates, each as its own numbered set of fields in Zapier.
+**Why it matters:** You can send accepted change orders to spreadsheets, accounting, or other tools automatically, without re-keying.
+**Action needed:** Optional, add the trigger in Zapier. It fires only for change orders accepted after this release.
+
+### New: Zapier "Job Scheduled" Trigger (Nov 25)
+**What changed:** A new public Zapier trigger fires each time a new job schedule block is created, including an additional block added with Schedule Again. Each event includes the title, calendar color, start and end times, timezone, crew, project manager, reminder and customer notification choices, who scheduled it, and the deal and customer details. Editing, canceling, and moving a deal to Scheduled do not fire it.
+**Why it matters:** You can push crew schedules to calendars, spreadsheets, and reports without manual exports.
+**Action needed:** Optional, add the trigger in Zapier. It is not backfilled for schedule blocks created before this release.
 
 ### Zapier "Find Most Recent Deal or Job" Action Updated to Help Move Deal Cards (Nov 23)
 **What changed:** The Zapier action "Find Most Recent Deal or Job" was updated to return the Deal or Job ID, plus a clearly labeled record type, so a Zap can find a deal by email and phone and then move its deal card.
@@ -141,7 +161,7 @@
 
 ## 🚀 Upcoming Releases (3 in progress)
 
-### Direct Thumbtack Integration (QA complete)
+### Direct Thumbtack Integration (PR in review)
 A direct Thumbtack integration is in the works. Once live, new Thumbtack leads will flow straight into DripJobs as contacts and deals, tagged with Thumbtack as the lead source, and dropped automatically into your Sales Pipeline and drip sequences, no manual entry required.
 
 ### Per-Package Discounts (In QA)

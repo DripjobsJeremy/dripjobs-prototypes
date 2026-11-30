@@ -2,6 +2,11 @@
 
 Append a short entry after any session with a real design or scope decision. Newest entries at the top. Keep each entry to 2 to 4 lines: what was decided, why, and any open question left for Jeremy.
 
+## [2026-11-30] Release Notes | November 2026: finalized
+- Decision: Removed the Preliminary label and updated `release-notes-november-2026/` to cover Nov 1 to Nov 30 (7 deployments, 25 entries). Added the 4 tickets tagged release-2026-11-25: Zapier Change Order Accepted and Job Scheduled triggers, removed salesperson no longer assigned after a role change, and customer view of change request status. Thumbtack in Upcoming moved back to "PR in review" to match ClickUp. Hub row no longer shows the Preliminary badge.
+- Why: Direct request, the page still said preliminary with last week's date.
+- Open question: 34 tickets in the ClickUp "Web Development" list (wave 0 to 5 tags, items like Rename Ask AI to Dex, Recurring service agreements, Chat and email thread labels, Cancel Job, On-the-way messaging, Scheduled reports) all show Pushed to Production with an identical close time, no assignees, and no release tags. That looks like a bulk status update, not real releases, so none are in the notes. Need Jeremy to confirm whether any shipped to customers.
+
 ## [2026-11-30] Hub: re-synced #protoGrid statuses and tags to ClickUp
 - Decision: Rechecked all 22 ClickUp-linked cards: 15 unchanged, 7 updated. Status: Text Messages Disabled Banner to In Review, Proposal Social Proof Banner to In Progress, Job Costing Filter and Totals by Salesperson to In QA Testing (ClickUp "testing complete"). 🎯 badge added to Notifications UX Refresh, Package Templates, and Job Costing Filter by Salesperson, and removed from Prod Rates Item Product Type and Jobs Schedule Crew Leveling, whose tickets no longer carry the bare 🎯 tag.
 - Why: Direct request. The 🎯 badge follows the bare 🎯 tag only (not "🎯 focus"), matching the current hub and the Roadmap rule.
