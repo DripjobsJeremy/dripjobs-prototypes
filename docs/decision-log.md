@@ -1836,3 +1836,7 @@ Format:
 - Decision: First module `dj-brush-up/new-lead/index.html` is a 20 question clickable quiz (Individual Customer and Business tracks, 10 each) built from the live New Lead form on app.dripjobs.com (Nov 25). Correct answers show the design system success alert; misses show a danger alert followed by an info alert with the correct path (tag pills) and why. Best scores are kept per viewer in localStorage only.
 - Assumption: Mock screens use sample names and addresses only. Explanations that go beyond on-screen text (e.g. picking Warm vs. Cold Leads) defer to "your company's own rule" rather than stating a policy.
 - Decision (Jeremy, Nov 25): The paint brush (DripJobs purple) is the DJ brush-up space logo on the banner. Each module card gets an icon that matches its content, as an inline line SVG in `var(--color-primary)` on the lavender `#E8E6FA` tile. Adding a New Lead uses a person-plus icon.
+
+## [2026-11-30] Hub: Product Updates cleanup
+- Decision (Jeremy): "Product Roadmap: Retention & Churn Response" moved from Live & Current to Archive (Internal). "CS Product Roadmap: Jun 20, 2026" card removed from the Hub.
+- Note: Only the hub card was removed. The `cs-roadmap-jun20/` folder is left in the repo, so its direct URL still works.
