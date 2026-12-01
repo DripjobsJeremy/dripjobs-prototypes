@@ -1850,3 +1850,7 @@ Format:
 ## [2026-11-30] Hub: Product Updates cleanup
 - Decision (Jeremy): "Product Roadmap: Retention & Churn Response" moved from Live & Current to Archive (Internal). "CS Product Roadmap: Jun 20, 2026" card removed from the Hub.
 - Note: Only the hub card was removed. The `cs-roadmap-jun20/` folder is left in the repo, so its direct URL still works.
+
+## [2026-12-01] Acorn Financing Minimum Messaging prototype
+- Decision (Jeremy): Builder alert replaces the old note in place; toggle and preview stay hidden below the minimum, and the whole Financing card hides when nothing would show (CAD, or saved toggle off). Portal trigger sits inside the full width totals card above the Project Total band at every width, with one light titled bubble.
+- Note: Bubble body has four versions by what the proposal offers (packages and add-ons, packages only, add-ons only, neither). Estimates shown are sample values. Built before the technical review of tooltip helper and builder total event; visuals do not depend on it.
