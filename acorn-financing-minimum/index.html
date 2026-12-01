@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../gate.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acorn Financing Minimum Messaging | DripJobs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --color-primary:        #8B85EA;
+    --color-primary-hover:  #736BE3;
+    --color-primary-active: #5C53DC;
+    --color-primary-rgb:    139, 133, 234;
+    --color-bg:             #F3F1FC;
+    --color-text:           #32415B;
+    --color-text-muted:     #80879A;
+    --color-border:         #DAD8E3;
+    --color-card:           #FFFFFF;
+    --warn-bg: #FFFBEB; --warn-border: #FDE68A; --warn-text: #92400E;
+    --violet-band: #4A1FD0;
+    --navy-tile: #22345A;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--color-bg); color: var(--color-text); min-height: 100vh; }
+
+  /* Proto bar (hub chrome) */
+  .proto-bar { background: #fff; border-bottom: 1px solid var(--color-border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .proto-bar-left { display: flex; align-items: center; gap: 10px; }
+  .back-link { font-size: 12px; font-weight: 500; color: var(--color-text-muted); text-decoration: none; }
+  .back-link:hover { color: var(--color-primary); }
+  .divider { color: var(--color-border); font-size: 16px; }
+  .proto-bar-title { font-size: 14px; font-weight: 600; }
+  .proto-bar-ticket { font-size: 11px; font-weight: 600; color: var(--color-primary-active); text-decoration: none; padding: 4px 10px; border: 1px solid #D6D2F5; background: #E8E6FA; border-radius: 999px; }
+  .proto-bar-ticket:hover { background: var(--color-primary); color: #fff; }
+
+  /* ── Demo layer (not part of the product) ── */
+  .demo {
+    max-width: 1320px; margin: 16px auto 0; padding: 14px 16px;
+    background: #FFFDF5; border: 1.5px dashed #D9C88A; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .demo-label { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8A6D1E; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+  .demo-group { display: flex; flex-direction: column; gap: 5px; }
+  .demo-group > span { font-size: 11px; font-weight: 600; color: #6B5A26; }
+  .seg { display: inline-flex; border: 1px solid #D9C88A; border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 600; color: #6B5A26; padding: 6px 11px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid #EADFB5; }
+  .seg button[aria-pressed="true"] { background: #6B5A26; color: #fff; }
+  .demo select { font: inherit; font-size: 12px; padding: 5px 8px; border: 1px solid #D9C88A; border-radius: 8px; background: #fff; color: #4A3D12; }
+  .demo-note { font-size: 11.5px; color: #7A6A3A; margin-top: 10px; line-height: 1.5; }
+  .demo-check { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: #4A3D12; }
+  .demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-btn { font: inherit; font-size: 12px; font-weight: 600; border: 1px solid #D9C88A; background: #fff; color: #4A3D12; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .demo-btn:hover { background: #FFF3CC; }
+
+  .annot {
+    max-width: 1320px; margin: 10px auto 0; padding: 10px 14px; border-radius: 10px;
+    background: #1F2937; color: #E5E7EB; font-size: 12px; font-family: 'DM Sans', sans-serif;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .annot b { color: #FCD34D; white-space: nowrap; }
+  .annot ol { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .annot li.empty { color: #9CA3AF; }
+
+  /* ── Device frame ── */
+  .stage { padding: 18px 16px 60px; overflow-x: auto; }
+  .frame {
+    margin: 0 auto; background: #fff; border: 1px solid var(--color-border); border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(40, 30, 90, .08); position: relative; overflow: hidden;
+    container-type: inline-size; container-name: dev;
+    font-family: 'Inter', sans-serif;
+  }
+  .frame[data-w="1280"] { width: 1280px; }
+  .frame[data-w="375"]  { width: 375px; }
+  .frame[data-w="320"]  { width: 320px; }
+  .frame-cap { text-align: center; font-size: 11px; color: var(--color-text-muted); margin-bottom: 8px; font-family: 'DM Sans', sans-serif; }
+
+  /* ═════════ PROPOSAL BUILDER ═════════ */
+  #builder { display: grid; grid-template-columns: 220px 1fr; min-height: 900px; background: #F5F5F8; color: var(--color-text); font-size: 14px; }
+  .b-side { background: #fff; border-right: 1px solid #ECEBF2; padding: 16px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .b-co { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid #ECEBF2; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+  .logo-box { width: 30px; height: 30px; border-radius: 50%; background: #E5E7EB; flex: none; }
+  .b-grp { font-size: 10.5px; font-weight: 600; letter-spacing: .5px; color: var(--color-text-muted); margin: 10px 8px 4px; }
+  .b-item { padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+  .b-item.active { background: var(--color-primary); color: #fff; }
+  .b-settings { margin-top: auto; background: #2F3A4C; color: #fff; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  .b-main { padding: 22px 28px 40px; min-width: 0; }
+  .b-topbar { display: none; }
+  .b-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .b-title small { display: block; font-size: 12px; font-weight: 500; color: var(--color-text-muted); margin-top: 2px; }
+
+  .s-card { background: #fff; border: 1px solid var(--color-border); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  .s-title { font-size: 14px; font-weight: 600; margin-bottom: 14px; color: #4B5468; }
+
+  .li-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .li-table th { text-align: left; font-size: 10.5px; letter-spacing: .5px; text-transform: uppercase; color: var(--color-text-muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid #EEEDF3; }
+  .li-table th.num, .li-table td.num { text-align: right; }
+  .li-table td { padding: 10px 6px; border-bottom: 1px solid #F1F0F5; }
+  .li-name { color: var(--color-primary-active); font-weight: 500; }
+  .area-tag { display: inline-block; background: #2F3A4C; color: #fff; font-size: 10px; font-weight: 600; border-radius: 4px; padding: 2px 5px; margin-right: 6px; }
+  .pkg-b { border: 1px solid #EEEDF3; border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .pkg-b strong { font-size: 13px; }
+  .pkg-b .muted { color: var(--color-text-muted); font-size: 12px; }
+  .li-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 8px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-hover); }
+  .btn-outline-primary { background: #fff; color: var(--color-primary-active); border-color: var(--color-primary); }
+  .btn-outline-primary:hover { background: var(--color-primary); color: #fff; }
+  .btn-plain { background: #fff; color: var(--color-text); border-color: #CFCFD8; }
+
+  .totals { margin: 0 0 18px; }
+  .totals h3 { font-size: 16px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid #C9C8D3; margin-bottom: 4px; }
+  .tot-row { display: grid; grid-template-columns: 1fr 200px 120px; font-size: 12.5px; padding: 8px 6px; border-bottom: 1px solid #EEEDF3; }
+  .tot-row .lbl { grid-column: 2; text-align: center; }
+  .tot-row .val { text-align: right; }
+  .tot-total { display: grid; grid-template-columns: 1fr 200px 120px; }
+  .tot-total > div { background: #6B6B6B; color: #fff; font-weight: 700; padding: 10px 10px; font-size: 13px; }
+  .tot-total .lbl { grid-column: 2; text-align: center; }
+  .tot-total .val { text-align: right; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 2px; scrollbar-width: none; }
+  .chip { flex: none; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 16px; background: #EFEFF3; white-space: nowrap; }
+  .chip:nth-child(2){background:#FAF0E6}.chip:nth-child(3){background:#E6FAF0}.chip:nth-child(4){background:#E6F3FA}.chip:nth-child(5){background:#FAF7E6}.chip:nth-child(6){background:#FAE6E6}.chip:nth-child(7){background:#F0FAE6}.chip:nth-child(8){background:#E6FAFA}.chip:nth-child(9){background:#FAEAE6}
+  .chip.active { background: var(--color-primary); color: #fff; font-weight: 600; }
+
+  .tg-row { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
+  .tg-row + .tg-row { margin-top: 6px; }
+  .sw { flex: none; width: 40px; height: 22px; border-radius: 999px; background: #E5E5EC; position: relative; border: 0; cursor: pointer; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s; }
+  .sw[aria-checked="true"] { background: var(--color-primary); }
+  .sw[aria-checked="true"]::after { left: 20px; }
+  .tg-text b { display: block; font-size: 13.5px; font-weight: 500; }
+  .tg-text span { font-size: 11.5px; color: var(--color-text-muted); }
+
+  .widget-prev { border: 1.5px solid var(--color-primary); border-radius: 10px; padding: 16px 20px; margin: 14px auto 0; max-width: 560px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .widget-prev .wp-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .acorn-word { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; line-height: 1; }
+  .acorn-word small { display: block; font-family: 'Inter', sans-serif; font-size: 8px; letter-spacing: 4px; margin-top: 3px; }
+  .wp-right { text-align: right; font-size: 15px; }
+  .wp-right a { color: #2F80ED; }
+  .wp-right div { font-size: 11px; color: var(--color-text); margin-top: 4px; }
+  .sample-tag { display: inline-block; font-size: 10px; font-family: 'DM Sans', sans-serif; font-weight: 700; color: #8A6D1E; background: #FFF3CC; border: 1px dashed #D9C88A; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+
+  /* Design System warn alert */
+  .settings-alert { display: flex; gap: 10px; align-items: flex-start; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+  .settings-alert--warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+  .settings-alert svg { flex: none; margin-top: 2px; }
+  .settings-alert-title { font-weight: 600; }
+  .settings-alert-body { min-width: 0; overflow-wrap: anywhere; }
+
+  .resend-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .resend-row .right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  @container dev (max-width: 760px) {
+    #builder { grid-template-columns: 1fr; }
+    .b-side { display: none; }
+    .b-topbar { display: flex; align-items: center; gap: 10px; background: #fff; padding: 12px 16px; border-bottom: 1px solid #ECEBF2; font-weight: 600; }
+    .b-main { padding: 16px; }
+    .tot-row, .tot-total { grid-template-columns: 1fr 110px; }
+    .tot-row .lbl, .tot-total .lbl { grid-column: 1; text-align: left; }
+    .tot-row > :first-child, .tot-total > :first-child { display: none; }
+    .li-table .hide-sm { display: none; }
+  }
+
+  /* ═════════ CUSTOMER PORTAL ═════════ */
+  #portal { background: #F3F4F8; color: #1F2937; min-height: 900px; padding-bottom: 40px; }
+  .p-head { background: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #ECECF2; }
+  .p-head .logo-box { width: 34px; height: 34px; border-radius: 8px; }
+  .p-head strong { font-size: 14px; }
+  .p-head span { font-size: 12px; color: #6B7280; display: block; }
+  .p-wrap { max-width: 1000px; margin: 0 auto; padding: 24px 24px 0; }
+  .p-h2 { text-align: center; font-size: 22px; font-weight: 700; margin: 8px 0 6px; color: #2A2F3A; }
+  .p-sub { text-align: center; font-size: 13px; color: #6B7280; margin-bottom: 18px; }
+  .pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .pkg { background: #fff; border: 1.5px solid #E5E7EB; border-radius: 14px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .pkg.sel { border-color: #4FB883; background: #F1F8F4; }
+  .pkg h4 { font-size: 17px; font-weight: 600; }
+  .pkg .price { font-size: 28px; font-weight: 700; }
+  .pkg .price sup { font-size: 14px; }
+  .pkg .desc { font-size: 12px; color: #6B7280; line-height: 1.45; }
+  .pkg-btn { margin-top: auto; height: 48px; border-radius: 10px; border: 1px solid #D1D5DB; background: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #1F2937; }
+  .pkg.sel .pkg-btn { background: #52B788; border-color: #52B788; color: #fff; }
+  .pkg-btn small { display: block; font-size: 10.5px; font-weight: 400; opacity: .9; }
+
+  .addons-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+  .addons-h span { font-size: 12px; font-weight: 400; color: #9CA3AF; }
+  .addon { border: 1.5px dashed #F2B98A; border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 8px; }
+  .addon.in { border: 1.5px solid #86D3A6; }
+  .addon-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #FDEEDC; font-size: 12.5px; font-weight: 600; color: #B4541A; gap: 8px; }
+  .addon.in .addon-top { background: #E8F7EE; color: #1E7A47; }
+  .addon-btn { font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 8px; padding: 0 12px; min-height: 36px; cursor: pointer; border: 1px solid transparent; background: #E9782F; color: #fff; }
+  .addon.in .addon-btn { background: #fff; color: #1E7A47; border-color: #86D3A6; }
+  .addon-body { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 14px; font-weight: 600; gap: 10px; }
+  .addon-body small { display: block; font-size: 11px; color: #9CA3AF; font-weight: 500; text-align: right; }
+  .upgrades-sum { text-align: right; font-size: 13px; font-weight: 600; color: #1E7A47; margin-bottom: 6px; }
+
+  .inv { background: #F6F7FB; border-radius: 16px; padding: 22px 20px; margin-top: 18px; }
+  .inv-h { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 18px; font-weight: 700; color: #1F2937; }
+  .inv-h:focus { outline: 2px solid var(--color-primary-active); outline-offset: 4px; border-radius: 6px; }
+  .inv-h .tile { width: 36px; height: 36px; border-radius: 10px; background: var(--navy-tile); display: grid; place-items: center; }
+  .inv-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .inv-grid.two { grid-template-columns: 1fr 1.35fr; }
+
+  .acorn-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+  .acorn-card .ac-head { background: linear-gradient(180deg, #62C46F, #4EAE5C); color: #fff; text-align: center; letter-spacing: 2px; font-size: 13px; padding: 20px 10px; }
+  .ac-body { padding: 18px 18px 14px; text-align: center; }
+  .ac-body .from { font-size: 18px; }
+  .ac-body .from b { color: #5E57B9; font-weight: 600; }
+  .ac-body .cr { font-size: 11.5px; margin-top: 4px; }
+  .ac-list { list-style: none; text-align: left; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .ac-list li::before { content: "\2713"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #4EAE5C; color: #fff; font-size: 9px; margin-right: 8px; }
+  .ac-btn { width: 100%; min-height: 48px; border: 0; border-radius: 10px; background: #5DC26A; color: #fff; font: inherit; font-weight: 700; font-size: 15px; }
+  .ac-pow { font-size: 11px; color: #9CA3AF; margin-top: 8px; }
+
+  .tcard { background: #fff; border-radius: 14px; overflow: visible; box-shadow: 0 1px 3px rgba(0,0,0,.05); display: flex; flex-direction: column; position: relative; }
+  .trows { padding: 6px 18px 0; flex: 1; }
+  .trow { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #EEF0F4; font-size: 15px; color: #4B5563; }
+  .trow b { color: #111827; font-weight: 600; }
+  .trow.upg { background: #EFF8F2; border: 1px solid #CDEBD8; border-radius: 8px; padding: 10px 10px; margin: 8px 0; color: #1E7A47; font-weight: 600; }
+  .trow.upg b { color: #1E7A47; }
+  .trow.dep { background: #EEF4FF; border: 1px solid #D5E2FB; border-radius: 10px; padding: 14px 14px; margin: 10px 0; color: #2453C9; font-weight: 600; border-bottom: 1px solid #D5E2FB; }
+  .trow.dep b { color: #2453C9; }
+
+  /* Trigger row */
+  .trig-row { position: relative; padding: 2px 0 6px; }
+  .fin-trigger {
+    min-height: 48px; display: inline-flex; align-items: center; gap: 8px;
+    background: none; border: 0; padding: 0 4px; margin-left: -4px; cursor: pointer;
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--color-primary-active);
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+    border-radius: 6px;
+  }
+  .fin-trigger:focus { outline: none; }
+  .fin-trigger:focus-visible { outline: 2px solid var(--color-primary-active); outline-offset: 2px; }
+  .fin-trigger svg { flex: none; }
+
+  .band { background: var(--violet-band); color: #fff; border-radius: 0 0 14px 14px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .band .l small, .band .r small { display: block; font-size: 12px; opacity: .85; }
+  .band .l b { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .band .r { text-align: right; }
+  .band .r b { font-size: 20px; font-weight: 700; }
+
+  /* Bubble */
+  .bubble {
+    position: absolute; z-index: 30; max-width: 320px; width: max-content;
+    background: #fff; color: #32415B; border: 1px solid #DAD8E3; border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(31, 27, 75, .16); padding: 14px 16px; font-size: 14px; line-height: 1.5;
+  }
+  .bubble[hidden] { display: none; }
+  .bubble .bt { font-weight: 600; margin-bottom: 4px; }
+  .bubble .arrow { position: absolute; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+  .bubble.above .arrow { bottom: -7px; border-right: 1px solid #DAD8E3; border-bottom: 1px solid #DAD8E3; }
+  .bubble.below .arrow { top: -7px; border-left: 1px solid #DAD8E3; border-top: 1px solid #DAD8E3; }
+  .bubble.inline { position: relative; width: auto; max-width: none; margin: 8px 0 4px; }
+  @media (prefers-reduced-motion: no-preference) { .bubble { animation: fadein .12s ease-out; } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  @container dev (max-width: 575px) {
+    .p-wrap { padding: 16px 16px 0; }
+    .pkgs { grid-template-columns: 1fr; }
+    .inv { padding: 18px 12px; }
+    .inv-grid.two { grid-template-columns: 1fr; }
+    .fin-trigger { display: flex; width: 100%; }
+    .band .l b { font-size: 26px; }
+    .band { flex-direction: column; align-items: flex-start; }
+    .band .r { text-align: left; }
+    .p-head { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="proto-bar-left">
+    <a class="back-link" href="../index.html">&larr; Hub</a>
+    <span class="divider">|</span>
+    <span class="proto-bar-title">Acorn Financing Minimum Messaging</span>
+  </div>
+  <a class="proto-bar-ticket" href="https://app.clickup.com/t/86b8mhaqn" target="_blank" rel="noopener">View ticket</a>
+</div>
+
+<!-- Demo controls: prototype only, not part of the product UI -->
+<div class="demo" role="region" aria-label="Prototype demo controls">
+  <div class="demo-head">
+    <span class="demo-label">Demo controls (not part of the product)</span>
+    <div class="seg" role="group" aria-label="Surface">
+      <button type="button" data-surface="builder" aria-pressed="true">Proposal Builder</button>
+      <button type="button" data-surface="portal" aria-pressed="false">Customer Portal</button>
+    </div>
+  </div>
+  <div class="demo-row">
+    <div class="demo-group"><span>Width</span>
+      <div class="seg" role="group" aria-label="Width">
+        <button type="button" data-w="1280" aria-pressed="true">Desktop 1280</button>
+        <button type="button" data-w="375" aria-pressed="false">Mobile 375</button>
+        <button type="button" data-w="320" aria-pressed="false">Narrow 320</button>
+      </div>
+    </div>
+    <div class="demo-group"><span>Company state</span>
+      <div class="seg" role="group" aria-label="Company state">
+        <button type="button" data-state="other" aria-pressed="true">Other ($1,000.00)</button>
+        <button type="button" data-state="ma" aria-pressed="false">Massachusetts ($6,700.00)</button>
+      </div>
+    </div>
+    <div class="demo-group"><span>Company currency</span>
+      <div class="seg" role="group" aria-label="Company currency">
+        <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+        <button type="button" data-cur="CAD" aria-pressed="false">CAD</button>
+      </div>
+    </div>
+    <div class="demo-group"><span>Saved widget setting</span>
+      <div class="seg" role="group" aria-label="Saved widget setting">
+        <button type="button" data-tog="on" aria-pressed="true">On</button>
+        <button type="button" data-tog="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+    <div class="demo-group" id="grpBuilder"><span>Builder proposal (reloads page)</span>
+      <select id="bScenario" aria-label="Builder proposal">
+        <option value="A">Areas only, $781.84</option>
+        <option value="C">Packages offered, none selected, $0.00</option>
+        <option value="MA">Areas only, $5,000.00</option>
+        <option value="AT">Areas only, $1,250.00</option>
+      </select>
+    </div>
+    <div class="demo-group" id="grpPortal" hidden><span>Portal proposal (reloads page)</span>
+      <select id="pScenario" aria-label="Portal proposal">
+        <option value="A">No packages, no add-ons ($929.90)</option>
+        <option value="C">Packages and an optional add-on</option>
+        <option value="D">Packages only</option>
+        <option value="B">Optional add-on only ($650.00 + add-on)</option>
+      </select>
+    </div>
+    <div class="demo-group" id="grpTight" hidden><span>Bubble space</span>
+      <label class="demo-check"><input type="checkbox" id="tight" /> Simulate no room above or below</label>
+    </div>
+  </div>
+  <p class="demo-note" id="demoNote"></p>
+</div>
+
+<div class="annot" aria-hidden="true">
+  <b>Screen reader would announce:</b>
+  <ol id="annotLog"><li class="empty">Nothing yet. Live announcements appear here when the total crosses the minimum.</li></ol>
+</div>
+
+<div class="stage">
+  <div class="frame-cap" id="frameCap">Desktop 1280</div>
+  <div class="frame" id="frame" data-w="1280">
+
+    <!-- ═════════ PROPOSAL BUILDER ═════════ -->
+    <div id="builder">
+      <aside class="b-side" aria-label="Main navigation">
+        <div class="b-co"><span class="logo-box" aria-hidden="true"></span>Your Company</div>
+        <div class="b-grp">SALES</div>
+        <div class="b-item">Contacts</div><div class="b-item">Businesses</div><div class="b-item">Sales List</div><div class="b-item active">Sales Pipeline</div>
+        <div class="b-grp">JOBS</div>
+        <div class="b-item">Change Orders</div><div class="b-item">Job Schedule</div><div class="b-item">Jobs List</div><div class="b-item">Jobs Pipeline</div>
+        <div class="b-grp">DAILY OPERATIONS</div>
+        <div class="b-item">Appointments</div><div class="b-item">Tasks</div>
+        <div class="b-grp">DOCUMENTS</div>
+        <div class="b-grp">FINANCIALS</div>
+        <div class="b-settings">Settings</div>
+      </aside>
+      <main class="b-main">
+        <div class="b-topbar"><span class="logo-box" aria-hidden="true"></span>Your Company</div>
+        <h1 class="b-title">Proposal 100245<small>Proposal Builder</small></h1>
+
+        <section class="s-card" id="bItemsCard"></section>
+
+        <div class="totals">
+          <h3>Totals</h3>
+          <div class="tot-row"><div></div><div class="lbl">Subtotal</div><div class="val" id="bSub">$0.00</div></div>
+          <div class="tot-total"><div></div><div class="lbl">Total</div><div class="val" id="bTot">$0.00</div></div>
+        </div>
+
+        <nav class="chips" aria-label="Proposal sections">
+          <span class="chip active">Settings</span><span class="chip">Reports</span><span class="chip">Attachments</span><span class="chip">Notes</span><span class="chip">Activity Log</span><span class="chip">Video</span><span class="chip">Custom Sections</span><span class="chip">Production Rates</span><span class="chip">Details</span>
+        </nav>
+
+        <section class="s-card">
+          <h2 class="s-title">Proposal Display</h2>
+          <div class="tg-row"><span class="sw" aria-hidden="true"></span><div class="tg-text"><b>Line item quantity only</b><span>Hides the per-line amount on the proposal; only the project total shows at the bottom.</span></div></div>
+          <div class="tg-row"><span class="sw" aria-hidden="true"></span><div class="tg-text"><b>Hide bottom proposal total</b><span>Hides the project total from the bottom bar of the proposal page.</span></div></div>
+          <div class="tg-row"><span class="sw" aria-checked="true" aria-hidden="true"></span><div class="tg-text"><b>Enable countersign</b><span>Adds a countersignature line on the signed proposal.</span></div></div>
+        </section>
+
+        <!-- Financing card: hidden entirely when nothing would show -->
+        <section class="s-card" id="finCard" aria-labelledby="finH">
+          <h2 class="s-title" id="finH">Financing</h2>
+          <div id="finStatus" role="status"></div>
+          <div id="finToday"></div>
+        </section>
+
+        <div class="resend-row">
+          <button type="button" class="btn btn-primary">Re-Send Proposal</button>
+          <div class="right">
+            <button type="button" class="btn btn-outline-primary">Approve Without Signature</button>
+            <button type="button" class="btn btn-outline-primary">Duplicate Proposal</button>
+            <button type="button" class="btn btn-plain">Archive</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ═════════ CUSTOMER PORTAL ═════════ -->
+    <div id="portal" hidden>
+      <header class="p-head"><span class="logo-box" aria-hidden="true"></span><div><strong>Your Company</strong><span>Proposal 100245</span></div></header>
+      <div class="p-wrap">
+        <section id="pkgSec" aria-labelledby="pkgH">
+          <h2 class="p-h2" id="pkgH">Select Your Package</h2>
+          <p class="p-sub">(Optional) Choose a package that best fits your needs</p>
+          <div class="pkgs" id="pkgs"></div>
+        </section>
+        <section id="addSec" aria-labelledby="addH">
+          <div class="addons-h"><span aria-hidden="true" style="color:#E9782F;font-size:16px;">&#8853;</span><h2 id="addH" style="font-size:14px;">Optional Add-ons</h2><span>Customize your project</span></div>
+          <div class="addon" id="addon">
+            <div class="addon-top"><span id="addonState">Not included</span><button type="button" class="addon-btn" id="addonBtn">+ Add</button></div>
+            <div class="addon-body"><span>Gutter Guard Install</span><span><small>Item Total</small>$300.00</span></div>
+          </div>
+          <div class="upgrades-sum" id="upgSum" hidden>Optional Upgrades $300.00</div>
+        </section>
+
+        <section class="inv" aria-labelledby="invH">
+          <h2 class="inv-h" id="invH" tabindex="-1"><span class="tile" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="none"><rect x="1" y="1" width="14" height="16" rx="2" stroke="#fff" stroke-width="1.6"/><rect x="4" y="4" width="8" height="3" rx=".5" fill="#fff"/><circle cx="5" cy="10.5" r="1" fill="#fff"/><circle cx="8" cy="10.5" r="1" fill="#fff"/><circle cx="11" cy="10.5" r="1" fill="#fff"/><circle cx="5" cy="13.5" r="1" fill="#fff"/><circle cx="8" cy="13.5" r="1" fill="#fff"/><circle cx="11" cy="13.5" r="1" fill="#fff"/></svg></span>Your Investment</h2>
+          <div id="pLive" class="sr-only" role="status" aria-live="polite"></div>
+          <div class="inv-grid" id="invGrid">
+            <div class="acorn-card" id="acornCard" hidden>
+              <div class="ac-head">AFFORDABLE PAYMENTS</div>
+              <div class="ac-body">
+                <div class="from">From <b id="acFrom">$51/month</b><span class="sample-tag">sample</span></div>
+                <div class="cr">Checking offers will not impact your credit score</div>
+                <ul class="ac-list"><li>No credit impact to check rates</li><li>Instant approval decision</li><li>Multiple lenders compete for you</li></ul>
+                <button type="button" class="ac-btn">&#9889; Check My Rate</button>
+                <div class="ac-pow">Powered by <span class="acorn-word" style="font-size:14px;">Acorn</span></div>
+              </div>
+            </div>
+            <div class="tcard" id="tcard">
+              <div class="trows" id="trows"></div>
+              <div class="band"><div class="l"><small>Project Total</small><b id="pTot">$0.00</b></div><div class="r"><small>Balance at Completion</small><b id="pBal">$0.00</b></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Shared helpers ── */
+  var fmt = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var cents = function (n) { return Math.round(n * 100) / 100; };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var S = { surface: 'builder', w: '1280', state: 'other', cur: 'USD', tog: 'on' };
+  // Minimum by company Physical Address state (demo control stands in for the stored value)
+  var minimum = function () { return S.state === 'ma' ? 6700 : 1000; };
+  var isCAD = function () { return S.cur === 'CAD'; };
+
+  var annotLog = $('annotLog');
+  function annotate(text) {
+    var empty = annotLog.querySelector('.empty');
+    if (empty) empty.remove();
+    var li = document.createElement('li');
+    var t = new Date();
+    li.textContent = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '  ' + text;
+    annotLog.insertBefore(li, annotLog.firstChild);
+    while (annotLog.children.length > 4) annotLog.lastChild.remove();
+  }
+  function clearAnnot() { annotLog.innerHTML = '<li class="empty">Nothing yet. Live announcements appear here when the total crosses the minimum.</li>'; }
+
+  var ICON_WARN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
+  /* ═════════════ PROPOSAL BUILDER ═════════════ */
+  var B = { scenario: 'A', items: [], pkgs: [], pkgSel: null, aboveLast: null };
+  var PKGS = [{ n: 'Essential', p: 3000 }, { n: 'Premium', p: 4500 }, { n: 'Signature', p: 5250 }];
+
+  function bTotal() {
+    var t = B.items.reduce(function (s, i) { return s + i.p; }, 0);
+    if (B.pkgSel !== null) t += PKGS[B.pkgSel].p;
+    return cents(t);
+  }
+
+  function bLoad() {
+    B.scenario = $('bScenario').value;
+    B.pkgSel = null;
+    if (B.scenario === 'C') { B.items = []; B.pkgs = PKGS; }
+    else {
+      B.pkgs = [];
+      var amt = B.scenario === 'MA' ? 5000 : B.scenario === 'AT' ? 1250 : 781.84;
+      B.items = [{ n: 'Exterior Painting', p: amt, area: true }];
+    }
+    if (B.scenario === 'MA') setSeg('state', 'ma');
+    renderBItems();
+    bUpdate(true);
+  }
+
+  function renderBItems() {
+    var c = $('bItemsCard');
+    var h = '<h2 class="s-title">Areas and Line Items</h2>';
+    if (B.pkgs.length) {
+      h += B.pkgs.map(function (p, i) {
+        var sel = B.pkgSel === i;
+        return '<div class="pkg-b"><div><strong>' + p.n + '</strong> <span class="muted">Package Total ' + fmt(p.p) + '</span></div>' +
+          '<button type="button" class="btn ' + (sel ? 'btn-primary' : 'btn-outline-primary') + '" data-bpkg="' + i + '" aria-pressed="' + sel + '">' + (sel ? 'Selected' : 'Select') + '</button></div>';
+      }).join('');
+      h += '<p style="font-size:12px;color:var(--color-text-muted);margin-top:6px;">Selecting a package here previews the customer\'s choice.</p>';
+    } else {
+      h += '<table class="li-table"><thead><tr><th>Product / Service</th><th class="num hide-sm">Quantity</th><th class="num">Total</th><th></th></tr></thead><tbody>';
+      h += B.items.map(function (it, i) {
+        return '<tr><td>' + (it.area ? '<span class="area-tag">Area</span>' : '') + '<span class="li-name">' + it.n + '</span></td><td class="num hide-sm">1.00</td><td class="num">' + fmt(it.p) + '</td>' +
+          '<td class="num">' + (it.area ? '' : '<button type="button" class="btn btn-plain" style="height:28px;padding:0 10px;" data-bdel="' + i + '">Delete</button>') + '</td></tr>';
+      }).join('');
+      h += '</tbody></table>';
+      var hasTrim = B.items.some(function (i) { return i.n === 'Trim Repair'; });
+      h += '<div class="li-actions"><button type="button" class="btn btn-outline-primary">Add Area</button>' +
+        '<button type="button" class="btn btn-primary" data-badd="1" ' + (hasTrim ? 'disabled style="opacity:.5;cursor:default"' : '') + '>Add Item: Trim Repair $300.00</button></div>';
+    }
+    c.innerHTML = h;
+  }
+
+  $('bItemsCard').addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.badd) { B.items.push({ n: 'Trim Repair', p: 300 }); }
+    else if (t.dataset.bdel) { B.items.splice(+t.dataset.bdel, 1); }
+    else if (t.dataset.bpkg !== undefined) { var i = +t.dataset.bpkg; B.pkgSel = B.pkgSel === i ? null : i; }
+    else return;
+    renderBItems();
+    bUpdate(false);
+  });
+
+  // The builder already shows and hides the toggle and preview live today.
+  // The alert sits in an always present role="status" container so it is
+  // announced when it appears during editing, never on page load.
+  function bUpdate(pageLoad) {
+    var total = bTotal(), min = minimum();
+    $('bSub').textContent = fmt(total); $('bTot').textContent = fmt(total);
+    var above = total >= min;
+    var toggleOn = S.tog === 'on';
+    var card = $('finCard'), status = $('finStatus'), today = $('finToday');
+
+    // Empty Financing section: CAD or saved toggle off, below the minimum
+    var hideCard = !above && (isCAD() || !toggleOn);
+    card.hidden = hideCard;
+
+    var showAlert = !above && !isCAD() && toggleOn;
+
+    if (showAlert) {
+      var existing = status.querySelector('.settings-alert');
+      if (existing && !pageLoad) {
+        // Only the amounts change: update text, do not re insert (no re announcement)
+        existing.querySelector('[data-min]').textContent = fmt(min);
+        existing.querySelector('[data-total]').textContent = fmt(total);
+      } else {
+        var html = '<div class="settings-alert settings-alert--warn">' + ICON_WARN +
+          '<div class="settings-alert-body"><div class="settings-alert-title">Your customer won\'t see financing on this proposal yet.</div>' +
+          '<div>Acorn Finance is available for proposals of <b data-min>' + fmt(min) + '</b> or more. This proposal\'s total is <b data-total>' + fmt(total) +
+          '</b>. Financing will appear for your customer once the total reaches the minimum, including when they select a package or optional add-on.</div></div></div>';
+        if (pageLoad) {
+          // Page load: replace the whole status container with content already inside (not announced)
+          var fresh = document.createElement('div'); fresh.id = 'finStatus'; fresh.setAttribute('role', 'status'); fresh.innerHTML = html;
+          status.replaceWith(fresh);
+        } else {
+          status.innerHTML = html;
+          annotate('Builder alert appears: "Your customer won\'t see financing on this proposal yet. Acorn Finance is available for proposals of ' + fmt(min) + ' or more. This proposal\'s total is ' + fmt(total) + '. ..."');
+        }
+      }
+    } else {
+      $('finStatus').innerHTML = ''; // removal is silent
+    }
+
+    // Today's UI at or above the minimum: toggle row and widget preview
+    if (above) {
+      today.innerHTML =
+        '<div class="tg-row"><button type="button" class="sw" role="switch" aria-checked="' + toggleOn + '" id="finSw" aria-labelledby="finSwL"></button>' +
+        '<div class="tg-text"><b id="finSwL">Display Acorn Finance Widget</b></div></div>' +
+        (toggleOn ? '<div class="widget-prev"><div><div class="wp-title">Financing Options</div><div class="acorn-word">Acorn<small>FINANCE</small></div></div>' +
+          '<div class="wp-right">From <b>$26/month</b> <a href="#" onclick="return false">Get started</a><span class="sample-tag">sample</span><div>Checking options will not impact your credit score.</div></div></div>' : '');
+      var sw = $('finSw');
+      sw.addEventListener('click', function () { setSeg('tog', S.tog === 'on' ? 'off' : 'on'); bUpdate(false); });
+    } else {
+      today.innerHTML = '';
+    }
+    B.aboveLast = above;
+    note();
+  }
+
+  /* ═════════════ CUSTOMER PORTAL ═════════════ */
+  var P = { scenario: 'A', pkgs: false, addons: false, pkgSel: null, addonIn: false, base: 0, tax: 0, deposit: 0, aboveLast: null };
+  var bubble = null, open = false, pinned = false, hoverTimer = null, leaveTimer = null;
+
+  function pTotal() {
+    var t = P.base + P.tax;
+    if (P.pkgSel !== null) t += PKGS[P.pkgSel].p;
+    if (P.addonIn) t += 300;
+    return cents(t);
+  }
+
+  function pLoad() {
+    P.scenario = $('pScenario').value;
+    P.pkgSel = null; P.addonIn = false;
+    if (P.scenario === 'A') { P.pkgs = false; P.addons = false; P.base = 845.36; P.tax = 84.54; P.deposit = 232.48; }
+    if (P.scenario === 'B') { P.pkgs = false; P.addons = true; P.base = 650; P.tax = 0; P.deposit = 0; }
+    if (P.scenario === 'C') { P.pkgs = true; P.addons = true; P.base = 0; P.tax = 0; P.deposit = 0; }
+    if (P.scenario === 'D') { P.pkgs = true; P.addons = false; P.base = 0; P.tax = 0; P.deposit = 0; }
+    $('pLive').textContent = '';
+    renderPkgs();
+    pUpdate(true);
+  }
+
+  function renderPkgs() {
+    $('pkgSec').hidden = !P.pkgs;
+    $('addSec').hidden = !P.addons;
+    var desc = ['Base package: minimum flair but the same high quality work.', 'Mid range package: upgraded materials and a 5 year warranty.', 'Top tier: premium materials, a 10 year warranty, and a color consultation.'];
+    $('pkgs').innerHTML = PKGS.map(function (p, i) {
+      var sel = P.pkgSel === i;
+      return '<div class="pkg' + (sel ? ' sel' : '') + '"><h4>' + p.n + '</h4><div class="desc">' + desc[i] + '</div><div class="price"><sup>$</sup>' + p.p.toLocaleString('en-US') + '</div>' +
+        '<button type="button" class="pkg-btn" data-ppkg="' + i + '" aria-pressed="' + sel + '">' + (sel ? 'Selected<small>(click to remove)</small>' : 'Select Package') + '</button></div>';
+    }).join('');
+    var a = $('addon');
+    a.classList.toggle('in', P.addonIn);
+    $('addonState').textContent = P.addonIn ? 'Added to Proposal' : 'Not included';
+    $('addonBtn').textContent = P.addonIn ? 'Remove' : '+ Add';
+    $('upgSum').hidden = !P.addonIn;
+  }
+
+  $('pkgs').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-ppkg]'); if (!t) return;
+    var i = +t.dataset.ppkg; P.pkgSel = P.pkgSel === i ? null : i;
+    renderPkgs();
+    var again = $('pkgs').querySelector('[data-ppkg="' + i + '"]'); if (again) again.focus(); // focus stays on the control used
+    pUpdate(false);
+  });
+  $('addonBtn').addEventListener('click', function () {
+    P.addonIn = !P.addonIn; renderPkgs(); $('addonBtn').focus(); pUpdate(false);
+  });
+
+  function bodyCopy(min) {
+    var first = 'Financing through Acorn Finance is available for projects of ' + fmt(min) + ' or more. ';
+    if (P.pkgs && P.addons) return first + 'To reach this amount, choose a package or optional add-on, or ask about adding services to your project.';
+    if (P.pkgs) return first + 'To reach this amount, choose a package or ask about adding services to your project.';
+    if (P.addons) return first + 'To reach this amount, choose an optional add-on or ask about adding services to your project.';
+    return first + 'Ask about adding services to your project to reach this amount.';
+  }
+
+  function pUpdate(pageLoad) {
+    var total = pTotal(), min = minimum();
+    var above = total >= min;
+    var eligible = !isCAD() && S.tog === 'on';
+    var showTrigger = eligible && !above;
+    var showAcorn = eligible && above;
+
+    // Rows
+    var rows = '';
+    if (P.base) rows += '<div class="trow"><span>Areas</span><b>' + fmt(P.base) + '</b></div>';
+    if (P.pkgSel !== null) rows += '<div class="trow"><span>' + PKGS[P.pkgSel].n + ' Package</span><b>' + fmt(PKGS[P.pkgSel].p) + '</b></div>';
+    if (P.addonIn) rows += '<div class="trow upg"><span>&#10004; Optional Upgrades</span><b>$300.00</b></div>';
+    rows += '<div class="trow"><span>Tax</span><b>' + fmt(P.tax) + '</b></div>';
+    if (P.deposit) rows += '<div class="trow dep"><span>Deposit to Start</span><b>' + fmt(P.deposit) + '</b></div>';
+
+    var hadFocusOnTrigger = document.activeElement && document.activeElement.id === 'finTrigger';
+    var tr = $('trows');
+    tr.innerHTML = rows;
+    closeBubble(true);
+    if (bubble) { bubble.remove(); bubble = null; } // one bubble element at a time
+
+    if (showTrigger) {
+      var row = document.createElement('div'); row.className = 'trig-row';
+      row.innerHTML = '<button type="button" class="fin-trigger" id="finTrigger" aria-expanded="false" aria-controls="finBubble" aria-describedby="finBubble">Interested in financing?' +
+        '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C53DC" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".6" fill="#5C53DC"/></svg></button>';
+      tr.appendChild(row);
+      bubble = document.createElement('div');
+      bubble.id = 'finBubble'; bubble.className = 'bubble'; bubble.setAttribute('role', 'tooltip'); bubble.hidden = true;
+      bubble.innerHTML = '<div class="bt">Financing</div><div class="bb">' + bodyCopy(min) + '</div><span class="arrow" aria-hidden="true"></span>';
+      $('tcard').appendChild(bubble);
+      wireTrigger($('finTrigger'));
+      if (hadFocusOnTrigger) $('finTrigger').focus();
+    } else {
+      bubble = null;
+      if (hadFocusOnTrigger) $('invH').focus(); // never fall to the page top
+    }
+
+    $('acornCard').hidden = !showAcorn;
+    $('invGrid').classList.toggle('two', showAcorn);
+    $('acFrom').textContent = total >= 3300 ? '$56/month' : '$51/month';
+    $('pTot').textContent = fmt(total);
+    $('pBal').textContent = fmt(cents(total - P.deposit));
+
+    // Live announcements only on a crossing during the visit
+    if (!pageLoad && eligible && P.aboveLast !== null && P.aboveLast !== above) {
+      var msg = above ? 'Financing is now available for your project.' : 'Financing is no longer available because your Project Total is below ' + fmt(min) + '.';
+      $('pLive').textContent = msg;
+      annotate(msg);
+    }
+    P.aboveLast = above;
+    note();
+  }
+
+  /* Trigger and bubble interactions */
+  function wireTrigger(btn) {
+    btn.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(leaveTimer);
+      if (!open) hoverTimer = setTimeout(function () { openBubble(false); }, 100);
+    });
+    btn.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') scheduleLeave(); });
+    btn.addEventListener('click', function () {
+      clearTimeout(hoverTimer);
+      if (open && pinned) closeBubble();
+      else openBubble(true);
+    });
+    btn.addEventListener('blur', function () {
+      // Tab or Shift+Tab away closes (unless the pointer is resting on the bubble)
+      setTimeout(function () { if (open && !bubble.matches(':hover') && document.activeElement !== btn) closeBubble(); }, 0);
+    });
+    bubble.addEventListener('pointerenter', function () { clearTimeout(leaveTimer); });
+    bubble.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') scheduleLeave(); });
+  }
+  function scheduleLeave() {
+    clearTimeout(hoverTimer);
+    if (pinned) return;
+    leaveTimer = setTimeout(function () { if (!pinned) closeBubble(); }, 300);
+  }
+  function openBubble(pin) {
+    if (!bubble) return;
+    pinned = pinned || pin;
+    open = true;
+    bubble.hidden = false;
+    $('finTrigger').setAttribute('aria-expanded', 'true');
+    position();
+  }
+  function closeBubble(silent) {
+    clearTimeout(hoverTimer); clearTimeout(leaveTimer);
+    open = false; pinned = false;
+    if (bubble) { bubble.hidden = true; bubble.className = 'bubble'; bubble.style.cssText = ''; var r = $('tcard'); if (bubble.parentNode !== r) r.appendChild(bubble); }
+    var t = $('finTrigger'); if (t) t.setAttribute('aria-expanded', 'false');
+  }
+
+  // Positions inside the device frame: above by default, flip below, 16px side margins,
+  // inline below the trigger when it fits neither (narrow fallback).
+  function position() {
+    var trig = $('finTrigger'), card = $('tcard'), frame = $('frame');
+    var fw = frame.clientWidth;
+    var narrow = fw < 352;
+    var tight = $('tight').checked;
+    bubble.className = 'bubble';
+    bubble.style.cssText = '';
+    if (tight) {
+      // Fits neither above nor below: render inline, pushing the band down
+      bubble.classList.add('inline', 'below');
+      trig.parentNode.appendChild(bubble);
+      var arrowX = Math.min(trig.offsetLeft + 24, bubble.clientWidth - 24);
+      bubble.querySelector('.arrow').style.left = Math.max(12, arrowX) + 'px';
+      return;
+    }
+    if (bubble.parentNode !== card) card.appendChild(bubble);
+    var cardR = card.getBoundingClientRect(), trigR = trig.getBoundingClientRect(), frameR = frame.getBoundingClientRect();
+    var width = narrow ? fw - 32 : Math.min(320, fw - 32);
+    bubble.style.width = width + 'px';
+    var bh = bubble.offsetHeight;
+    var iconCenter = trigR.left + Math.min(trigR.width, (trig.scrollWidth || trigR.width)) - 12;
+    if (fw < 576) iconCenter = trigR.left + 60;
+    var left = iconCenter - width / 2;
+    left = Math.max(frameR.left + 16, Math.min(left, frameR.right - 16 - width));
+    var spaceAbove = trigR.top - Math.max(frameR.top, 0);
+    var placeAbove = spaceAbove > bh + 14;
+    var top = placeAbove ? trigR.top - bh - 10 : trigR.bottom + 10;
+    bubble.classList.add(placeAbove ? 'above' : 'below');
+    bubble.style.left = (left - cardR.left) + 'px';
+    bubble.style.top = (top - cardR.top) + 'px';
+    var arrow = bubble.querySelector('.arrow');
+    arrow.style.left = Math.max(12, Math.min(width - 24, iconCenter - left - 6)) + 'px';
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    if (!open || !bubble) return;
+    var t = $('finTrigger');
+    if (bubble.contains(e.target) || (t && t.contains(e.target))) return;
+    closeBubble(); // the tap still acts on whatever it landed on
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) { closeBubble(); }
+  });
+  window.addEventListener('resize', function () { if (open) position(); });
+  window.addEventListener('scroll', function () { if (open && !$('tight').checked) position(); }, true);
+
+  /* ═════════════ DEMO CONTROLS ═════════════ */
+  function setSeg(key, val) {
+    S[key] = val;
+    document.querySelectorAll('[data-' + key + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset[key] === val)); });
+  }
+  document.querySelector('.demo').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var key = ['surface', 'w', 'state', 'cur', 'tog'].find(function (k) { return b.dataset[k] !== undefined; });
+    if (!key) return;
+    setSeg(key, b.dataset[key]);
+    if (key === 'surface') {
+      $('builder').hidden = S.surface !== 'builder';
+      $('portal').hidden = S.surface !== 'portal';
+      $('grpBuilder').hidden = S.surface !== 'builder';
+      $('grpPortal').hidden = S.surface !== 'portal';
+      $('grpTight').hidden = S.surface !== 'portal';
+      clearAnnot();
+      if (S.surface === 'builder') bLoad(); else pLoad();
+    } else if (key === 'w') {
+      $('frame').dataset.w = S.w;
+      $('frameCap').textContent = S.w === '1280' ? 'Desktop 1280' : (S.w === '375' ? 'Mobile 375' : 'Narrow 320');
+      if (open) position();
+    } else {
+      // Company state, currency, saved setting: applied on the next page load (rule 14), so reload the view
+      clearAnnot();
+      if (S.surface === 'builder') { if (key === 'state' && S.state !== 'ma' && $('bScenario').value === 'MA') $('bScenario').value = 'A'; bLoad(); }
+      else pLoad();
+    }
+  });
+  $('bScenario').addEventListener('change', function () { clearAnnot(); bLoad(); });
+  $('pScenario').addEventListener('change', function () { clearAnnot(); pLoad(); });
+  $('tight').addEventListener('change', function () { if (open) position(); });
+
+  function note() {
+    var min = fmt(minimum()), n;
+    if (S.surface === 'builder') {
+      n = 'Minimum for this company: ' + min + '. Use "Add Item" and "Delete" (or select a package) to cross the minimum live. Below the minimum with the saved widget setting Off, or with CAD, the whole Financing card is hidden. "From $X/month" amounts are sample values.';
+    } else {
+      n = 'Minimum for this company: ' + min + '. Select a package or add the optional add-on to cross the minimum live. Hover or click "Interested in financing?" on desktop; tap on mobile. Keyboard: Tab, Enter or Space, Escape. Bubble text depends on what the proposal offers. "From $X/month" amounts are sample values.';
+    }
+    $('demoNote').textContent = n;
+  }
+
+  bLoad();
+})();
+</script>
+</body>
+</html>
