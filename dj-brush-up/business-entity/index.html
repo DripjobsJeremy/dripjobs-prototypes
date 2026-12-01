@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../gate.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Business Entity Walkthrough | DJ brush-up</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-primary:        #8B85EA;
+    --color-primary-hover:  #736BE3;
+    --color-primary-active: #5C53DC;
+    --color-primary-rgb:    139, 133, 234;
+    --color-bg:             #F3F1FC;
+    --color-text:           #32415B;
+    --color-text-muted:     #80879A;
+    --color-border:         #DAD8E3;
+    --color-card:           #FFFFFF;
+    --teal: #0DCECE;
+    --danger-bg: #FEF2F2;  --danger-border: #FECACA;  --danger-text: #991B1B;
+    --warn-bg:   #FFFBEB;  --warn-border:   #FDE68A;  --warn-text:   #92400E;
+    --info-bg:   #EFF6FF;  --info-border:   #BFDBFE;  --info-text:   #1E40AF;
+    --success-bg:#F0FDF4;  --success-border:#BBF7D0;  --success-text:#166534;
+    --ok: #16A34A;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--color-bg); color: var(--color-text); min-height: 100vh; font-size: 14px; }
+  button { font-family: inherit; }
+
+  /* ── Top bar (hub template) ── */
+  .proto-bar {
+    background: var(--color-card); border-bottom: 1px solid var(--color-border); padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30;
+  }
+  .proto-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-link { font-size: 12px; font-weight: 500; color: var(--color-text-muted); text-decoration: none; white-space: nowrap; }
+  .back-link:hover { color: var(--color-primary); }
+  .divider { color: var(--color-border); font-size: 16px; }
+  .proto-bar-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .proto-bar-title span { color: var(--color-text-muted); font-weight: 500; }
+  .proto-bar-pill { font-size: 11px; font-weight: 600; color: #0E7490; padding: 4px 10px; border: 1px solid #B5ECEC; background: #E6FAFA; border-radius: 999px; white-space: nowrap; }
+
+  .wrap { max-width: 1280px; margin: 24px auto 60px; padding: 0 16px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-hover); }
+  .btn-primary:disabled { background: #C9C6F3; cursor: not-allowed; }
+  .btn-outline { background: #fff; border-color: var(--color-border); color: var(--color-text); }
+  .btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary-active); }
+  .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sm { min-height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+  .btn.pulse { animation: btnPulse 1.6s ease-in-out infinite; }
+  @keyframes btnPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.45); } 50% { box-shadow: 0 0 0 8px rgba(var(--color-primary-rgb), 0); } }
+
+  .hidden { display: none !important; }
+
+  /* ── Start screen ── */
+  .hero {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 60%, #E6FAFA 100%);
+    border: 1px solid var(--color-border); border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+  }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-primary-active); }
+  .hero h1 { font-size: 30px; font-weight: 700; margin: 8px 0 10px; letter-spacing: -0.3px; }
+  .hero p { color: var(--color-text-muted); line-height: 1.65; }
+  .hero-goals { margin-top: 16px; display: grid; gap: 8px; }
+  .hero-goal { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; }
+  .hero-goal i { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 700; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font-size: 12px; font-weight: 500; color: #5C53DC; background: #E8E6FA; border: 1px solid #D6D2F5; border-radius: 14px; padding: 4px 10px; }
+  .outline { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 18px; }
+  .outline h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); margin-bottom: 10px; font-weight: 600; }
+  .outline ol { list-style: none; display: grid; gap: 6px; }
+  .outline li { display: flex; gap: 10px; align-items: center; font-size: 13px; padding: 6px 8px; border-radius: 8px; }
+  .outline li b { width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #4A5470; flex-shrink: 0; }
+  .outline li span { color: var(--color-text-muted); font-size: 12px; margin-left: auto; }
+
+  /* ── Chapter chips (design system tab pattern) ── */
+  .chapters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 10px; scroll-snap-type: x proximity; }
+  .chapters::-webkit-scrollbar { display: none; }
+  .ch-chip {
+    flex-shrink: 0; scroll-snap-align: start; border: none; border-radius: 16px; padding: 8px 14px; font-size: 12.5px; font-weight: 500;
+    color: var(--color-text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+  }
+  .ch-chip.active { box-shadow: inset 0 0 0 2px var(--color-primary); font-weight: 600; }
+  .ch-chip .ck { width: 16px; height: 16px; border-radius: 50%; background: var(--ok); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .ch-chip .ck svg { width: 10px; height: 10px; }
+  .progress { height: 5px; background: #E4E1F5; border-radius: 999px; overflow: hidden; margin: 2px 0 16px; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--teal)); transition: width 0.4s ease; }
+
+  /* ── Step layout ── */
+  .step { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+  .stage { position: sticky; top: 72px; }
+  .panel { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 22px; animation: rise 0.3s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .p-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--color-text-muted); display: flex; justify-content: space-between; gap: 8px; }
+  .p-title { font-size: 21px; font-weight: 700; margin: 6px 0 10px; letter-spacing: -0.2px; line-height: 1.25; }
+  .p-body { font-size: 14px; line-height: 1.65; color: #4A5470; }
+  .p-body b { color: var(--color-text); }
+  .p-sec { margin-top: 16px; }
+  .p-label { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+
+  .turn { display: flex; gap: 10px; align-items: flex-start; border: 1.5px dashed var(--teal); background: #F0FDFD; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; color: #0E6A6A; }
+  .turn svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+  .turn b { color: #0B5757; }
+  .turn button { margin-left: auto; flex-shrink: 0; background: #fff; border: 1px solid #9FE3E3; color: #0E7490; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  .looks { display: grid; gap: 6px; }
+  .look {
+    display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; background: #FAFAFD; border: 1px solid #ECEAF5;
+    border-radius: 10px; padding: 10px 12px; cursor: pointer; font-size: 13px; line-height: 1.5; color: #4A5470; transition: border-color 0.15s, background 0.15s;
+  }
+  .look:hover { border-color: #C9C6F3; }
+  .look.on { background: #F5F4FE; border-color: var(--color-primary); }
+  .look .n { width: 22px; height: 22px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .look .t { font-weight: 600; color: var(--color-text); display: block; }
+  .look .d { display: none; margin-top: 3px; }
+  .look.on .d { display: block; }
+  .look .chev { margin-left: auto; color: #A3A9B8; font-size: 12px; transition: transform 0.15s; }
+  .look.on .chev { transform: rotate(90deg); }
+
+  .alert { display: flex; gap: 10px; align-items: flex-start; border: 1px solid; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+  .alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-weight: 600; margin-bottom: 2px; }
+  .alert--info    { background: var(--info-bg);    border-color: var(--info-border);    color: var(--info-text); }
+  .alert--warn    { background: var(--warn-bg);    border-color: var(--warn-border);    color: var(--warn-text); }
+  .alert--success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); animation: rise 0.3s ease; }
+
+  .say { background: #F5F4FE; border: 1px solid #E2DEFA; border-radius: 10px; padding: 12px 14px; position: relative; }
+  .say q { display: block; font-size: 13.5px; line-height: 1.6; color: #3F3A8F; quotes: "\201C" "\201D"; }
+  .say-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .copy { background: #fff; border: 1px solid #D6D2F5; color: #5C53DC; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .copy.done { color: var(--success-text); border-color: var(--success-border); background: var(--success-bg); }
+
+  .p-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #EFEDF6; }
+  .p-nav .kbd { font-size: 11px; color: var(--color-text-muted); }
+  .kbd kbd { font-family: inherit; font-size: 10px; background: #fff; border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; }
+
+  /* ── Mock app (real V1 shell) ── */
+  .app-frame { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(50,65,91,0.08); }
+  .app-chrome { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #F7F7FA; border-bottom: 1px solid #ECEBF2; }
+  .app-chrome > span { width: 9px; height: 9px; border-radius: 50%; }
+  .app-chrome > span:nth-child(1) { background: #F3B4B4; } .app-chrome > span:nth-child(2) { background: #F5DCA0; } .app-chrome > span:nth-child(3) { background: #B7E3C2; }
+  .app-url { margin-left: 10px; font-size: 11px; color: var(--color-text-muted); background: #fff; border: 1px solid #ECEBF2; border-radius: 999px; padding: 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock-caption { font-size: 11.5px; color: var(--color-text-muted); text-align: center; margin-top: 8px; }
+
+  .dj { display: flex; font-family: 'Inter', sans-serif; font-size: 11px; color: #32415B; min-height: 470px; background: #F7F7FA; position: relative; }
+  .dj-side { width: 148px; background: #fff; border-right: 1px solid #ECEBF2; display: flex; flex-direction: column; flex-shrink: 0; }
+  .dj-logo { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #5C53DC; font-size: 15px; padding: 10px 12px 6px; letter-spacing: -0.3px; }
+  .dj-logo i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#8B85EA, #5C53DC, #8B85EA); display: inline-block; }
+  .dj-co { display: flex; align-items: center; gap: 6px; padding: 6px 12px 8px; font-size: 10.5px; font-weight: 600; border-bottom: 1px solid #F1F0F6; }
+  .dj-co i { width: 14px; height: 14px; border-radius: 4px; background: #E8E6FA; display: inline-block; }
+  .dj-nav { padding: 4px 8px; flex: 1; }
+  .dj-grp { font-size: 8.5px; letter-spacing: 0.5px; text-transform: uppercase; color: #A3A9B8; margin: 7px 4px 3px; font-weight: 600; }
+  .dj-item { font-size: 10.5px; padding: 4px 8px; border-radius: 999px; color: #4A5470; display: flex; align-items: center; gap: 6px; position: relative; }
+  .dj-item::before { content: ""; width: 9px; height: 9px; border-radius: 3px; border: 1.3px solid currentColor; opacity: 0.55; flex-shrink: 0; }
+  .dj-item.on { background: #8B85EA; color: #fff; font-weight: 600; }
+  .dj-item.on::before { opacity: 0.9; }
+  .dj-settings { background: #2F3A4F; color: #E5E7EB; font-size: 10.5px; font-weight: 600; padding: 9px 12px; }
+  .dj-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .dj-top { height: 36px; background: #fff; border-bottom: 1px solid #ECEBF2; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+  .dj-search { width: 190px; height: 22px; border: 1px solid #E8E7EF; border-radius: 6px; font-size: 9.5px; color: #A3A9B8; display: flex; align-items: center; padding: 0 8px; }
+  .dj-user { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 500; }
+  .dj-user i { width: 20px; height: 20px; border-radius: 50%; background: #32415B; color: #fff; font-style: normal; font-size: 8px; display: flex; align-items: center; justify-content: center; }
+  .dj-page { padding: 12px 14px; flex: 1; min-width: 0; }
+
+  .crumbs { font-size: 10px; color: #80879A; margin-bottom: 8px; }
+  .crumbs b { color: #32415B; font-weight: 600; }
+  .ptitle { font-size: 15px; font-weight: 700; }
+  .ptitle small { font-size: 10.5px; font-weight: 400; color: #80879A; margin-left: 4px; }
+  .box { background: #fff; border: 1px solid #ECEBF2; border-radius: 10px; padding: 12px; }
+  .box + .box { margin-top: 10px; }
+  .sec-h { display: flex; align-items: center; gap: 7px; font-size: 9.5px; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5470; font-weight: 600; margin-bottom: 8px; }
+  .sec-h i { width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 10px; background: #E8E6FA; color: #5C53DC; }
+  .sec-h .grow { flex: 1; }
+  .sec-sub { font-size: 9.5px; color: #80879A; margin: -4px 0 8px; line-height: 1.45; }
+  .mb { font-size: 10px; font-weight: 600; padding: 5px 9px; border-radius: 7px; border: 1px solid #E2E0EC; background: #fff; color: #4A5470; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .mb.pri { background: #6A5AEB; border-color: #6A5AEB; color: #fff; }
+  .mb.out { border-color: #6A5AEB; color: #5C53DC; }
+  .mb.red { color: #DC2626; border-color: #F3C4C4; }
+  .row-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  td .row-btns { flex-wrap: nowrap; }
+  .pill { font-size: 9.5px; padding: 3px 8px; border-radius: 999px; background: #F1F0F6; color: #4A5470; display: inline-flex; align-items: center; gap: 4px; }
+  .pill.lav { background: #E8E6FA; color: #5C53DC; }
+  .star { color: #6A5AEB; }
+  .lnk { color: #5C53DC; font-weight: 600; }
+  .muted { color: #80879A; }
+
+  table.t { width: 100%; border-collapse: collapse; font-size: 10px; }
+  table.t th { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; color: #80879A; font-weight: 600; text-align: left; padding: 6px 6px; border-bottom: 1px solid #ECEBF2; white-space: nowrap; }
+  table.t td { padding: 7px 6px; border-bottom: 1px solid #F3F2F8; white-space: nowrap; }
+  table.t td.r, table.t th.r { text-align: right; }
+  table.t tr.tot td { font-weight: 700; border-bottom: none; }
+  .av { width: 18px; height: 18px; border-radius: 50%; background: #E8E6FA; color: #5C53DC; font-size: 8px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-right: 5px; vertical-align: middle; }
+  .scroll-x { overflow-x: auto; }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 10px; }
+  .inp { height: 24px; border: 1px solid #E2E0EC; border-radius: 6px; padding: 0 8px; font-size: 9.5px; color: #A3A9B8; display: inline-flex; align-items: center; background: #fff; gap: 6px; }
+  .tgl { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; color: #4A5470; padding: 3px 4px; }
+  .sw { width: 24px; height: 14px; border-radius: 999px; background: #E2E0EC; position: relative; flex-shrink: 0; transition: background 0.2s; }
+  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: left 0.2s; }
+  .sw.on { background: #8B85EA; }
+  .sw.on::after { left: 12px; }
+  .grow { flex: 1; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .mcard { background: #fff; border: 1px solid #ECEBF2; border-radius: 8px; padding: 8px 10px; }
+  .mcard:first-child { background: #EEECFB; border-color: #DDD9F7; }
+  .mcard small { font-size: 8.5px; letter-spacing: 0.4px; text-transform: uppercase; color: #80879A; font-weight: 600; display: block; }
+  .mcard b { font-size: 14px; font-weight: 700; }
+
+  .ptabs { display: grid; grid-template-columns: repeat(12, auto); gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; background: #fff; border: 1px solid #ECEBF2; border-radius: 10px; padding: 4px; }
+  .ptabs::-webkit-scrollbar { display: none; }
+  .ptab { font-size: 9.5px; padding: 5px 8px; border-radius: 999px; color: #4A5470; text-align: center; white-space: nowrap; }
+  .ptab.on { background: #8B85EA; color: #fff; font-weight: 600; }
+  .ptab sup { font-size: 8px; color: #8B85EA; margin-left: 2px; }
+  .ptab.on sup { color: #fff; }
+
+  .fgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ff { border: 1px solid #E2E0EC; border-radius: 6px; padding: 10px 8px 5px; position: relative; font-size: 10px; min-height: 28px; background: #fff; }
+  .ff label { position: absolute; top: -6px; left: 7px; background: #fff; padding: 0 4px; font-size: 8.5px; color: #80879A; font-weight: 500; white-space: nowrap; }
+  .ff label .req { color: #DC2626; }
+  .s1 { grid-column: span 1; } .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s6 { grid-column: 1 / -1; }
+  .note { background: #F1EFFD; border: 1px solid #E2DEFA; color: #5C53DC; border-radius: 6px; padding: 6px 8px; font-size: 9.5px; margin-top: 8px; }
+
+  .tile-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #ECEBF2; border-radius: 8px; background: #fff; }
+  .tile-row + .tile-row { margin-top: 6px; }
+  .tile-row .pin { width: 22px; height: 22px; border-radius: 6px; background: #FAF0E6; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+  .rec { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #ECEBF2; border-radius: 8px; background: #fff; }
+  .rec + .rec { margin-top: 6px; }
+  .badge { font-size: 8.5px; font-weight: 700; letter-spacing: 0.4px; padding: 2px 6px; border-radius: 4px; }
+  .b-amber { background: #FFF4D6; color: #92400E; } .b-green { background: #E6FAF0; color: #166534; } .b-blue { background: #E6F3FA; color: #075985; }
+
+  /* pipeline */
+  .pcols { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+  .pcol { background: #F1F0F6; border-radius: 8px; padding: 6px; min-height: 260px; }
+  .pcol-h { font-size: 9.5px; font-weight: 700; padding: 6px 8px; border-radius: 6px; margin-bottom: 6px; }
+  .pcard { background: #fff; border: 1px solid #ECEBF2; border-radius: 8px; padding: 7px 8px; margin-bottom: 6px; font-size: 9.5px; }
+  .pcard b { font-size: 10px; }
+  .pcard-foot { display: flex; align-items: center; gap: 4px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #F3F2F8; color: #4A5470; }
+  .bicon { width: 15px; height: 15px; border-radius: 4px; background: #E8E6FA; color: #5C53DC; display: inline-flex; align-items: center; justify-content: center; }
+  .bicon svg { width: 10px; height: 10px; }
+  .ghost { height: 44px; background: #fff; border: 1px solid #ECEBF2; border-radius: 8px; margin-bottom: 6px; opacity: 0.7; }
+
+  /* modal overlay inside mock */
+  .ovl { position: absolute; inset: 0; background: rgba(40,45,65,0.42); display: flex; align-items: flex-start; justify-content: center; padding: 22px 14px; z-index: 5; gap: 12px; flex-wrap: wrap; overflow: auto; }
+  .mm { background: #fff; border-radius: 10px; width: 100%; max-width: 430px; box-shadow: 0 14px 34px rgba(0,0,0,0.22); overflow: hidden; }
+  .mm.narrow { max-width: 300px; }
+  .mm-h { display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #ECEBF2; font-weight: 700; font-size: 12px; }
+  .mm-h span { color: #A3A9B8; font-weight: 400; }
+  .mm-b { padding: 12px; display: grid; gap: 10px; }
+  .mm-sub { font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; color: #80879A; font-weight: 700; }
+  .mm-f { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 12px; border-top: 1px solid #ECEBF2; }
+  .opt-list { border: 1px solid #C9C6F3; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+  .opt-list div { padding: 5px 8px; font-size: 9.5px; border-bottom: 1px solid #F3F2F8; }
+  .opt-list div:last-child { border-bottom: none; }
+  .opt-list .cur { background: #F3F1FC; color: #5C53DC; font-weight: 600; }
+  .pick { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid #F3F2F8; font-size: 10px; }
+  .ct-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ct-tile { border: 1px solid #E2E0EC; border-radius: 8px; padding: 8px; text-align: center; font-size: 10px; color: #4A5470; }
+  .ct-tile.on { border-color: #8B85EA; background: #F1EFFD; color: #5C53DC; font-weight: 700; }
+  .ct-pills { display: flex; justify-content: center; gap: 6px; }
+  .ct-pill { font-size: 9.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid #E2E0EC; }
+  .ct-pill.on { background: #6A5AEB; border-color: #6A5AEB; color: #fff; }
+  .cbox { background: #F6F6F9; border: 1px solid #ECEBF2; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; }
+  .cbox small { display: block; font-size: 8px; letter-spacing: 0.5px; color: #80879A; font-weight: 700; }
+
+  /* contact record pastel chips */
+  .cchips { display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0; }
+  .cchip { font-size: 9px; padding: 4px 8px; border-radius: 16px; }
+  .cchip.on { box-shadow: inset 0 0 0 1.5px #8B85EA; font-weight: 600; }
+
+  /* concept diagram */
+  .concept { padding: 26px 22px; background: radial-gradient(circle at 50% 0%, #F5F3FF, #FFFFFF 70%); min-height: 470px; display: flex; flex-direction: column; align-items: center; gap: 0; font-family: 'Inter', sans-serif; }
+  .c-biz { background: #fff; border: 2px solid #8B85EA; border-radius: 14px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; box-shadow: 0 8px 24px rgba(var(--color-primary-rgb), 0.18); }
+  .c-biz .ic { width: 40px; height: 40px; border-radius: 10px; background: #8B85EA; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .c-biz .ic svg { width: 22px; height: 22px; }
+  .c-biz b { font-size: 14px; display: block; }
+  .c-biz span { font-size: 11px; color: #80879A; }
+  .c-line { width: 2px; height: 22px; background: #D6D2F5; }
+  .c-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; width: 100%; max-width: 620px; }
+  .c-grp { background: #fff; border: 1px solid #ECEBF2; border-radius: 12px; padding: 12px; }
+  .c-grp h4 { font-size: 9.5px; letter-spacing: 0.6px; text-transform: uppercase; color: #80879A; margin-bottom: 8px; }
+  .c-item { display: flex; align-items: center; gap: 8px; font-size: 11px; padding: 5px 0; }
+  .c-recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 620px; }
+  .c-rec { background: #fff; border: 1px solid #ECEBF2; border-radius: 10px; padding: 9px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .c-rec i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .c-cap { font-size: 10.5px; color: #80879A; margin: 10px 0 8px; text-align: center; }
+
+  /* hotspots */
+  [data-hs] { position: relative; }
+  .hs-beacon { cursor: pointer; border-radius: 8px; transition: box-shadow 0.15s, background 0.15s; }
+  .hs-beacon.hl { box-shadow: 0 0 0 3px #8B85EA, 0 0 0 7px rgba(var(--color-primary-rgb), 0.2); background-color: rgba(var(--color-primary-rgb), 0.06); z-index: 2; }
+  .bn {
+    position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%; background: #5C53DC; color: #fff; font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 4; box-shadow: 0 2px 6px rgba(92,83,220,0.4); cursor: pointer; border: 2px solid #fff;
+  }
+  .bn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(92,83,220,0.5); animation: ring 1.8s ease-out infinite; }
+  @keyframes ring { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  .hs-target { cursor: pointer; border-radius: 8px; box-shadow: 0 0 0 3px var(--teal); animation: tPulse 1.6s ease-in-out infinite; z-index: 3; }
+  @keyframes tPulse { 0%,100% { box-shadow: 0 0 0 3px var(--teal), 0 0 0 3px rgba(13,206,206,0.35); } 50% { box-shadow: 0 0 0 3px var(--teal), 0 0 0 10px rgba(13,206,206,0); } }
+  .hs-target.done { animation: none; box-shadow: 0 0 0 3px var(--ok); }
+  .tgt-tag { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); background: #0E7490; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; z-index: 6; pointer-events: none; }
+  .tgt-tag::before { content: ""; position: absolute; top: -4px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top: 0; border-bottom-color: #0E7490; }
+
+  /* ── Wrap-up ── */
+  .wrapup { display: grid; gap: 16px; animation: rise 0.3s ease; }
+  .wu-hero { background: linear-gradient(135deg, #8B85EA, #5C53DC); color: #fff; border-radius: 16px; padding: 26px; display: flex; gap: 18px; align-items: center; }
+  .wu-hero .ic { width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .wu-hero .ic svg { width: 26px; height: 26px; }
+  .wu-hero h2 { font-size: 22px; margin-bottom: 4px; }
+  .wu-hero p { opacity: 0.9; line-height: 1.55; }
+  .wu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wu-card { background: #fff; border: 1px solid var(--color-border); border-radius: 14px; padding: 20px; }
+  .wu-card h3 { font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .wu-card h3 i { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; }
+  .faq details { border: 1px solid #ECEAF5; border-radius: 10px; padding: 0 14px; background: #FAFAFD; }
+  .faq details + details { margin-top: 8px; }
+  .faq summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 13.5px; list-style: none; display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "+"; width: 20px; height: 20px; border-radius: 6px; background: #E8E6FA; color: #5C53DC; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .faq details[open] summary::before { content: "\2212"; }
+  .faq details p { font-size: 13px; line-height: 1.6; color: #4A5470; padding: 0 0 12px 28px; }
+  .faq details p b { color: var(--color-text); }
+  .cheat { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cheat td { padding: 9px 6px; border-bottom: 1px solid #F0EEF7; vertical-align: top; line-height: 1.5; }
+  .cheat td:first-child { font-weight: 600; width: 38%; color: var(--color-text); }
+  .cheat td:last-child { color: #4A5470; }
+  .cheat tr:last-child td { border-bottom: none; }
+  .steps-list { display: grid; gap: 8px; counter-reset: s; }
+  .steps-list li { list-style: none; display: flex; gap: 10px; font-size: 13px; line-height: 1.55; color: #4A5470; }
+  .steps-list li::before { counter-increment: s; content: counter(s); width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #E6FAFA; color: #0E7490; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .steps-list b { color: var(--color-text); }
+
+  @media (max-width: 980px) {
+    .step { grid-template-columns: 1fr; }
+    .stage { position: static; }
+    .hero { grid-template-columns: 1fr; }
+    .wu-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .proto-bar { padding: 12px 16px; }
+    .proto-bar-pill { display: none; }
+    .hero { padding: 22px; }
+    .hero h1 { font-size: 24px; }
+    .dj-side { display: none; }
+    .dj { min-height: 420px; }
+    .fgrid { grid-template-columns: repeat(2, 1fr); }
+    .fgrid > * { grid-column: span 1 !important; }
+    .fgrid > .s6 { grid-column: 1 / -1 !important; }
+    .cards3 { grid-template-columns: 1fr; }
+    .pcols { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    .pcols .pcol:nth-child(n+3) { display: none; }
+    .c-row, .c-recs { grid-template-columns: 1fr; }
+    .p-nav .kbd { display: none; }
+    .wu-hero { flex-direction: column; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="proto-bar-left">
+    <a class="back-link" href="../../index.html#resources">← Hub</a>
+    <span class="divider">|</span>
+    <span class="proto-bar-title"><span>DJ brush-up /</span> Business Entity Walkthrough</span>
+  </div>
+  <span class="proto-bar-pill">Learning module</span>
+</div>
+
+<main class="wrap">
+
+  <!-- ═════════ START ═════════ -->
+  <section id="screenStart">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">DJ brush-up · DripJobs platform · V1</div>
+        <h1>Business Entity Records</h1>
+        <p>A guided, clickable tour of Business Entity as it works in DripJobs today. Follow along screen by screen: click the numbered markers to look closer, and when a teal ring appears, click it to move on, just like you would in the app.</p>
+        <div class="hero-goals">
+          <div class="hero-goal"><i style="background:#E8E6FA;color:#5C53DC;">1</i><div><b>Explain what it is</b>: a Business record with its own details, contacts and job addresses.</div></div>
+          <div class="hero-goal"><i style="background:#E6FAFA;color:#0E7490;">2</i><div><b>Explain why it matters</b>: one place for a commercial account, its people and its money.</div></div>
+          <div class="hero-goal"><i style="background:#F0FDF4;color:#166534;">3</i><div><b>Help a user with it</b>: where things live, what each control does, and how to answer common questions.</div></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btnStart">Start the walkthrough →</button>
+          <button class="btn btn-outline hidden" id="btnResume"></button>
+          <button class="btn btn-outline" id="btnJumpWrap">Jump to the cheat sheet</button>
+        </div>
+        <div class="hero-meta">
+          <span class="chip">8 chapters</span>
+          <span class="chip">18 steps + cheat sheet</span>
+          <span class="chip">About 12 minutes</span>
+          <span class="chip">Shipped Nov 19, 2026</span>
+        </div>
+      </div>
+      <div class="outline">
+        <h3>What you'll cover</h3>
+        <ol id="outline"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ WALKTHROUGH ═════════ -->
+  <section id="screenTour" class="hidden">
+    <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="stepHost"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* ─────────────── Icons ─────────────── */
+  var I = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>',
+    cursor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg>',
+    quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    bldg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    grad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>'
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hs(id) { return ' data-hs="' + id + '"'; }
+
+  /* ─────────────── Sample data (placeholder only) ─────────────── */
+  var B = {
+    legal: 'Summit Property Group LLC', dba: 'Summit Properties', industry: 'Property Management',
+    email: 'office@summitprops.example', phone: '(555) 410-2200',
+    street: '100 Main St', line2: 'Suite 300', city: 'Canton', state: 'Georgia', zip: '30114'
+  };
+  var CONTACTS = [
+    { i: 'MR', n: 'Marcus Reed', e: 'marcus@summitprops.example', p: '(555) 410-2201', primary: true, u: '1', ob: '$4,250.00', lt: '$12,600.00' },
+    { i: 'PN', n: 'Priya Natarajan', e: 'priya@summitprops.example', p: '(555) 410-2245', u: '–', ob: '–', lt: '$6,340.00' },
+    { i: 'DO', n: 'Dev Ortiz', e: 'dev@summitprops.example', p: '(555) 410-2290', u: '–', ob: '–', lt: '–' }
+  ];
+
+  /* ─────────────── App shell ─────────────── */
+  var NAV = [
+    ['Sales', ['Contacts', 'Businesses', 'Sales List', 'Sales Pipeline']],
+    ['Jobs', ['Change Orders', 'Job Schedule', 'Jobs List', 'Jobs Pipeline', 'Work Orders']],
+    ['Daily Operations', ['Appointments', 'Chat', 'Email', 'Tasks']],
+    ['Documents', ['Invoices', 'Proposals']],
+    ['Financials', ['Job Costing', 'Production Rates', 'Metrics']]
+  ];
+  function frame(url, inner) {
+    return '<div class="app-frame"><div class="app-chrome"><span></span><span></span><span></span><div class="app-url">app.dripjobs.com' + url + '</div></div>' + inner + '</div>';
+  }
+  function shell(active, page, overlay) {
+    var nav = NAV.map(function (g) {
+      return '<div class="dj-grp">' + g[0] + '</div>' + g[1].map(function (n) {
+        var id = 'nav-' + n.toLowerCase().replace(/\s+/g, '-');
+        return '<div class="dj-item' + (n === active ? ' on' : '') + '"' + hs(id) + '>' + n + '</div>';
+      }).join('');
+    }).join('');
+    return '<div class="dj"><aside class="dj-side"><div class="dj-logo"><i></i>dripjobs</div><div class="dj-co"><i></i>Brightline Painting</div><div class="dj-nav">' + nav + '</div><div class="dj-settings">⚙ Settings</div></aside>' +
+      '<div class="dj-main"><div class="dj-top"><div class="dj-search">Search leads, contacts, tags...</div><div class="dj-user"><i>JL</i>Jordan Lee</div></div><div class="dj-page">' + page + '</div></div>' + (overlay ? '<div class="ovl">' + overlay + '</div>' : '') + '</div>';
+  }
+
+  /* ─────────────── Screens ─────────────── */
+  var V = {};
+
+  V.concept = function () {
+    return frame('', '<div class="concept">' +
+      '<div class="c-biz"' + hs('c-biz') + '><div class="ic">' + I.bldg + '</div><div><b>' + B.legal + '</b><span>DBA: ' + B.dba + ' · ' + B.industry + '</span></div></div>' +
+      '<div class="c-line"></div>' +
+      '<div class="c-row">' +
+        '<div class="c-grp"' + hs('c-contacts') + '><h4>Associated Contacts</h4>' + CONTACTS.map(function (c) { return '<div class="c-item"><span class="av">' + c.i + '</span>' + c.n + (c.primary ? ' <span class="star">★</span> <span class="pill lav">Primary</span>' : '') + '</div>'; }).join('') + '</div>' +
+        '<div class="c-grp"' + hs('c-addr') + '><h4>Job Addresses</h4><div class="c-item">📍 North Campus<span class="star">★</span></div><div class="c-item">📍 Riverside Lofts</div><div class="c-item muted">+ more sites</div></div>' +
+      '</div>' +
+      '<div class="c-cap">Everything created for the Business lands on its profile</div>' +
+      '<div class="c-recs"' + hs('c-recs') + '>' +
+        [['Deals', '#8B85EA'], ['Proposals', '#0DCECE'], ['Appointments', '#F5B942'], ['Invoices', '#16A34A'], ['Payments', '#0EA5E9'], ['Notes', '#F28CB1']].map(function (r) { return '<div class="c-rec"><i style="background:' + r[1] + '"></i>' + r[0] + '</div>'; }).join('') +
+      '</div></div>');
+  };
+
+  V.pipeline = function () {
+    var cols = [['Cold Leads', '#DCEAFB'], ['Estimate Scheduled', '#FCEFC9'], ['In Draft', '#FDE7D6'], ['Proposal(s) Sent', '#EDE7FB']];
+    var card = '<div class="pcard"><b>Oak Ave Hallways</b> <span class="muted">↗</span><div class="muted" style="margin-top:2px;">Special Event</div><div style="display:flex;justify-content:space-between;margin-top:5px;"><span class="lnk">View Proposal</span><b>$7,659.95</b></div>' +
+      '<div class="pcard-foot"><span class="bicon"' + hs('biz-icon') + '>' + I.bldg + '</span><span class="av" style="margin:0;">MR</span>Marcus Reed <span class="star">★</span><span class="grow"></span><span class="muted">Updated 2d ago</span></div></div>';
+    var page = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div><div class="ptitle">Sales Pipeline</div><div class="muted" style="font-size:9.5px;">Total Deals: 9 · Total Value: $15,740.36</div></div>' +
+      '<div class="row-btns"><span class="mb">Filters</span><span class="mb pri">New Proposal</span><span class="mb">New Appointment ▾</span><span class="mb">New Lead</span><span class="mb">New Request</span></div></div>' +
+      '<div class="pcols">' + cols.map(function (c, k) {
+        return '<div class="pcol"><div class="pcol-h" style="background:' + c[1] + '">' + c[0] + '</div>' + (k === 3 ? card : '') + '<div class="ghost"></div>' + (k % 2 ? '<div class="ghost"></div>' : '') + '</div>';
+      }).join('') + '</div>';
+    return frame('/', shell('Sales Pipeline', page));
+  };
+
+  V.list = function (o) {
+    o = o || {};
+    var rows = [
+      [B.legal, B.dba, B.industry, '100 Main St, Suite 300, Canton, Georgia 30114', 'Marcus Reed', '$4,250.00', 'Nov 19, 2026'],
+      ['Harbor Medical Partners', 'Harbor Health', 'Healthcare Facility', '22 Bay Rd, Marietta, Georgia 30060', 'Lena Cho', '$0.00', 'Nov 20, 2026'],
+      ['Keystone Builders Inc', 'Keystone', 'General Contractor', '9 Mill St, Alpharetta, Georgia 30009', 'Sam Patel', '$1,180.00', 'Nov 24, 2026']
+    ];
+    if (o.archived) rows.push(['Old Town Retail Co', 'Old Town Shops', 'Retail / Hospitality', '5 Elm St, Canton, Georgia 30114', 'Rita Gomez', '$0.00', 'Nov 21, 2026']);
+    var page = '<div class="ptitle">Businesses <small>(' + rows.length + ' businesses)</small></div>' +
+      '<div class="toolbar"><span class="inp" style="width:110px;">Search businesses...</span><span class="inp"' + hs('l-industry') + '>All Industries ▾</span>' +
+      '<span class="tgl"' + hs('l-archived') + '><span class="sw' + (o.archived ? ' on' : '') + '"></span>Show Archived</span><span class="grow"></span>' +
+      '<span' + hs('l-new') + ' style="display:inline-flex;gap:6px;"><span class="mb">⇩ Export</span><span class="mb pri">+ New Business</span></span></div>' +
+      '<div class="box scroll-x" style="padding:6px 8px;"' + hs('l-cols') + '><table class="t"><thead><tr><th>Business</th><th>DBA</th><th>Industry</th><th>Business Address</th><th>Primary Contact</th><th class="r">Balance</th><th>Created Date</th><th class="r">Actions</th></tr></thead><tbody>' +
+      rows.map(function (r, k) {
+        var name = k === 0 ? '<span class="lnk"' + hs('l-name') + '>' + r[0] + '</span>' : '<span class="lnk">' + r[0] + '</span>';
+        var arch = k === 3 ? '<span class="pill">Archived</span>' : '<span class="mb"' + (k === 0 ? hs('l-arch') : '') + '>▣ Archive</span>';
+        return '<tr' + (k === 3 ? ' style="opacity:0.6"' : '') + '><td>' + name + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td class="r">' + r[5] + '</td><td>' + r[6] + '</td><td class="r">' + arch + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="muted" style="margin-top:8px;font-size:9.5px;">Showing 1 to ' + rows.length + ' of ' + rows.length + ' entries</div>';
+    return frame('/businesses', shell('Businesses', page));
+  };
+
+  function profileHead() {
+    return '<div class="crumbs">Businesses / <b>' + B.legal + '</b></div>' +
+      '<div class="box"><div' + hs('h-name') + ' style="display:inline-block;padding:2px;"><div class="ptitle">' + B.legal + '</div><div class="muted" style="font-size:9.5px;margin-top:1px;">DBA: ' + B.dba + ' · shown on documents</div></div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 9px;"' + hs('h-chips') + '><span class="pill">' + B.industry + '</span><span class="pill">3 associated contacts</span><span class="pill">Primary: Marcus Reed</span></div>' +
+      '<div class="row-btns"><span class="mb"' + hs('h-call') + '>📞 Call Business</span><span class="mb pri"' + hs('h-edit') + '>✎ Edit Business</span><span class="mb"' + hs('h-archive') + '>▣ Archive</span><span class="mb red"' + hs('h-delete') + '>🗑 Delete</span><span class="mb"' + hs('h-view') + '>👤 View Primary Contact</span></div></div>';
+  }
+  function moneyCards() {
+    return '<div class="cards3"><div class="mcard"' + hs('m-open') + '><small>Open Balance ⓘ</small><b>$4,250.00</b></div><div class="mcard"' + hs('m-life') + '><small>Lifetime Revenue ⓘ</small><b>$18,940.00</b></div><div class="mcard"' + hs('m-unpaid') + '><small>Unpaid Invoices</small><b>1 Open</b></div></div>';
+  }
+  var TABS = [['Information'], ['Deals', 3], ['Proposals', 3], ['Change Orders'], ['Appointments', 2], ['Invoices', 3], ['Payments', 2], ['Tasks', 1], ['Notes'], ['Attachments'], ['Email', 6], ['Text', 4]];
+  function tabs(active) {
+    return '<div class="ptabs"' + hs('tabs') + '>' + TABS.map(function (t) {
+      var id = 'tab-' + t[0].toLowerCase().replace(/\s+/g, '');
+      return '<div class="ptab' + (t[0] === active ? ' on' : '') + '"' + hs(id) + '>' + t[0] + (t[1] ? '<sup>' + t[1] + '</sup>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function entityFields() {
+    return '<div class="box"><div class="sec-h"><i>▤</i>Entity Fields</div>' +
+      '<div class="fgrid">' +
+        '<div class="ff s2"' + hs('f-legal') + '><label>Legal Name</label>' + B.legal + '</div>' +
+        '<div class="ff s2"><label>DBA</label>' + B.dba + '</div>' +
+        '<div class="ff s2"><label>Industry</label>' + B.industry + '</div>' +
+        '<div class="ff s2"' + hs('f-display') + '><label>Display DBA on Documents</label>Enabled</div>' +
+        '<div class="ff s2"><label>Email</label>' + B.email + '</div>' +
+        '<div class="ff s2"><label>Phone</label>' + B.phone + '</div>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;margin:12px 0 8px;"' + hs('f-address') + '><span class="mm-sub">Address</span><span class="pill lav">✓ Also the billing address</span></div>' +
+      '<div class="fgrid"><div class="ff s2"><label>Street</label>' + B.street + '</div><div class="ff s1"><label>Address Line 2</label>' + B.line2 + '</div><div class="ff s1"><label>City</label>' + B.city + '</div><div class="ff s1"><label>State</label>' + B.state + '</div><div class="ff s1"><label>ZIP</label>' + B.zip + '</div></div>' +
+      '<div class="note"' + hs('f-note') + '>ⓘ A Business Entity has exactly one Email, Phone, Address and Billing Address on file: edit them via Edit Business.</div></div>';
+  }
+  function contactsTable() {
+    return '<div class="box"><div class="sec-h"><i>👥</i><span class="grow">Associated Contacts</span><span class="row-btns"><span class="mb"' + hs('c-assoc') + '>Associate Contact</span><span class="mb pri"' + hs('c-add') + '>+ Add Contact</span></span></div>' +
+      '<div class="sec-sub"' + hs('c-sub') + '>The Primary Contact is the default for communications. Figures cover this Business\'s invoices only, not personal invoices on each Contact record.</div>' +
+      '<div class="scroll-x"><table class="t"><thead><tr><th>Contact</th><th>Email</th><th>Phone</th><th class="r">Unpaid</th><th class="r">Open Balance</th><th class="r">Lifetime</th><th></th></tr></thead><tbody>' +
+      CONTACTS.map(function (c, k) {
+        return '<tr><td><span class="av">' + c.i + '</span><span class="lnk">' + c.n + '</span>' + (c.primary ? ' <span class="star"' + hs('c-star') + '>★</span>' : '') + '</td><td>' + c.e + '</td><td>' + c.p + '</td>' +
+          '<td class="r"' + (k === 0 ? hs('c-figs') : '') + '>' + c.u + '</td><td class="r">' + c.ob + '</td><td class="r">' + c.lt + '</td>' +
+          '<td class="r"><span class="row-btns" style="justify-content:flex-end;">' + (c.primary ? '' : '<span class="mb out"' + (k === 1 ? hs('c-make') : '') + '>Make Primary</span>') + '<span class="mb red"' + (k === 2 ? hs('c-remove') : '') + '>Remove</span></span></td></tr>';
+      }).join('') +
+      '<tr class="tot"><td>Total</td><td></td><td></td><td class="r">1</td><td class="r">$4,250.00</td><td class="r">$18,940.00</td><td></td></tr></tbody></table></div></div>';
+  }
+  function jobAddresses() {
+    return '<div class="box"><div class="sec-h"><i style="background:#FAF0E6;color:#C2410C;">📍</i><span class="grow">Job Addresses</span><span class="mb pri"' + hs('a-add') + '>+ Add Address</span></div>' +
+      '<div class="sec-sub"' + hs('a-sub') + '>Sites this Business has work at. These populate the Job Address dropdown when creating Deals, Proposals, Appointments and Invoices.</div>' +
+      '<div class="tile-row"' + hs('a-primary') + '><span class="pin">📍</span><div><b>North Campus</b> <span class="star">★</span><div class="muted">22 Oak Ave, Canton, GA, 30115</div></div><span class="grow"></span><span class="mb">Edit</span><span class="mb red">Remove</span></div>' +
+      '<div class="tile-row"><span class="pin">📍</span><div><b>Riverside Lofts</b><div class="muted">418 River Rd, Canton, GA, 30114</div></div><span class="grow"></span><span class="mb">Edit</span><span class="mb red">Remove</span></div></div>';
+  }
+  function profile(tab, content, overlay) {
+    return frame('/businesses/profile/…' + (tab !== 'Information' ? '?tab=' + tab.toLowerCase().replace(/\s+/g, '') : ''),
+      shell('Businesses', profileHead() + moneyCards() + tabs(tab) + content, overlay));
+  }
+
+  V.profileHead = function () { return profile('Information', entityFields()); };
+  V.entity = function () { return profile('Information', entityFields()); };
+  V.editModal = function () {
+    var m = '<div class="mm"><div class="mm-h">Edit Business <span>×</span></div><div class="mm-b">' +
+      '<div class="mm-sub">Business Details</div>' +
+      '<div class="fgrid"><div class="ff s3"' + hs('e-legal') + '><label>Legal Name <span class="req">*</span></label>' + B.legal + '</div><div class="ff s3"><label>DBA (Doing Business As)</label>' + B.dba + '</div></div>' +
+      '<div class="tgl"' + hs('e-display') + ' style="align-items:flex-start;"><span class="sw on" style="margin-top:2px;"></span><div><b style="font-size:10px;">Display DBA on customer-facing documents</b><div class="muted" style="font-size:9px;">Proposals and invoices will show ' + B.dba + '.</div></div></div>' +
+      '<div class="fgrid"><div class="ff s2"' + hs('e-industry') + '><label>Industry</label>' + B.industry + ' ▾</div><div class="ff s2"><label>Business Email</label>' + B.email + '</div><div class="ff s2"><label>Business Phone</label>' + B.phone + '</div></div>' +
+      '<div class="mm-sub">Address</div>' +
+      '<div class="fgrid"><div class="ff s3"><label>Street</label>' + B.street + '</div><div class="ff s3"><label>Address Line 2</label>' + B.line2 + '</div><div class="ff s2"><label>City</label>' + B.city + '</div><div class="ff s2"><label>State</label>GA</div><div class="ff s2"><label>ZIP</label>' + B.zip + '</div></div>' +
+      '<div class="mm-sub">Billing Address</div>' +
+      '<div class="tgl"' + hs('e-billing') + '><span class="sw on"></span><div><b style="font-size:10px;">Same as Address</b> <span class="muted" style="font-size:9px;">Turn off to enter a separate billing address.</span></div></div>' +
+      '</div><div class="mm-f"><span class="mb">Cancel</span><span class="mb pri">Save Business</span></div></div>';
+    return profile('Information', entityFields(), m);
+  };
+  V.contacts = function () { return profile('Information', contactsTable()); };
+  V.assocAdd = function () {
+    var a = '<div class="mm narrow"' + hs('m-assoc') + '><div class="mm-h">Associate Contact <span>×</span></div><div class="mm-b"><div class="ff"' + hs('m-search') + '><label>Search</label><span class="muted">Type a name or email...</span></div>' +
+      '<div class="box" style="padding:0;">' + [['AP', 'Ana Park'], ['BW', 'Ben Walsh'], ['CK', 'Carla King']].map(function (p) { return '<div class="pick"><span class="av">' + p[0] + '</span>' + p[1] + '<span class="grow"></span><span class="muted" style="font-size:9px;">' + p[1].split(' ')[0].toLowerCase() + '@example.com</span></div>'; }).join('') + '</div></div></div>';
+    var n = '<div class="mm narrow"' + hs('m-add') + '><div class="mm-h">Add New Contact <span>×</span></div><div class="mm-b">' +
+      '<div class="fgrid"><div class="ff s3"><label>First Name <span class="req">*</span></label><span class="muted">Jane</span></div><div class="ff s3"><label>Last Name <span class="req">*</span></label><span class="muted">Doe</span></div>' +
+      '<div class="ff s3"><label>Email</label><span class="muted">jane@company.com</span></div><div class="ff s3"><label>Phone</label><span class="muted">(555) 123-4567</span></div>' +
+      '<div class="ff s6"' + hs('m-source') + '><label>Lead Source <span class="req">*</span></label><span class="muted">Select a lead source... ▾</span></div></div>' +
+      '<div class="muted" style="font-size:9.5px;"' + hs('m-attach') + '>Creates a new contact and attaches it to ' + B.legal + '.</div></div><div class="mm-f"><span class="mb">Cancel</span><span class="mb pri">Add Contact</span></div></div>';
+    return profile('Information', contactsTable(), a + n);
+  };
+  V.contactRecord = function () {
+    var chips = [['Information', '#E8E6FA'], ['Deals (2)', '#E6F3FA'], ['Proposals / Jobs (2)', '#E6FAF0'], ['Appointments (1)', '#FAF0E6'], ['Invoices (2)', '#FAE6F0'], ['Payments (1)', '#F0FAE6'], ['Tasks (0 Open)', '#FAF7E6'], ['Notes (0)', '#E6FAFA'], ['Attachments (0)', '#EFEFF3'], ['Emails (4)', '#FAEAE6'], ['SMS (3)', '#E8E6FA']];
+    var page = '<div class="cards3"><div class="mcard"><small>Open Balance</small><b>$0.00</b></div><div class="mcard"><small>Lifetime Revenue</small><b>$0.00</b></div><div class="mcard"><small>Unpaid Invoices</small><b>0 Open</b></div></div>' +
+      '<div class="muted" style="font-size:9.5px;margin-top:-4px;"' + hs('r-personal') + '>Personal invoices only. Invoices billed under a Business appear on that Business.</div>' +
+      '<div class="cchips">' + chips.map(function (c, k) { return '<span class="cchip' + (k ? '' : ' on') + '" style="background:' + c[1] + '">' + c[0] + '</span>'; }).join('') + '</div>' +
+      '<div class="box"' + hs('r-biz') + '><div class="sec-h"><i>' + '▦' + '</i>Business</div><div class="mm-sub" style="margin-bottom:3px;">Associated Business</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;"><span class="lnk"' + hs('r-link') + '>' + B.legal + '</span><span class="grow"></span><span class="mb out">Make Primary</span><span class="mb red">Remove</span></div>' +
+      '<div class="muted" style="font-size:9.5px;margin-top:5px;"' + hs('r-move') + '>To move this contact to a different business, Remove here first, then pick the new one.</div></div>' +
+      '<div class="box"><div class="sec-h"><i>👤</i>Personal Information</div><div class="fgrid"><div class="ff s2"><label>First Name</label>Priya</div><div class="ff s2"><label>Last Name</label>Natarajan</div><div class="ff s2"><label>Email</label>priya@summitprops.example</div></div></div>';
+    return frame('/contacts/edit/…', shell('Contacts', page));
+  };
+  V.addresses = function () {
+    var m = '<div class="mm narrow" style="align-self:flex-end;"' + hs('ad-modal') + '><div class="mm-h">Add Job Address <span>×</span></div><div class="mm-b">' +
+      '<div class="fgrid"><div class="ff s6"' + hs('ad-label') + '><label>Label</label><span class="muted">e.g. North Campus</span></div><div class="ff s6"><label>Street <span class="req">*</span></label><span class="muted">e.g. 123 Main St</span></div><div class="ff s6"><label>Address Line 2</label><span class="muted">Apt, suite, unit, floor (optional)</span></div><div class="ff s2"><label>City</label><span class="muted">e.g. Orlando</span></div><div class="ff s2"><label>State</label><span class="muted">FL</span></div><div class="ff s2"><label>ZIP</label><span class="muted">32801</span></div></div>' +
+      '</div><div class="mm-f"><span class="mb">Cancel</span><span class="mb pri">Save Address</span></div></div>';
+    return profile('Information', jobAddresses(), S.addrModal ? m : null);
+  };
+  V.tabsOverview = function () {
+    return profile('Information', '<div class="box"><div class="sec-h"><i>▤</i>Entity Fields</div><div class="muted">Legal Name, DBA, Industry, Email, Phone, Address…</div></div><div class="box"><div class="sec-h"><i>👥</i>Associated Contacts</div><div class="muted">Marcus Reed ★, Priya Natarajan, Dev Ortiz</div></div><div class="box"><div class="sec-h"><i>📍</i>Job Addresses</div><div class="muted">North Campus ★, Riverside Lofts</div></div>');
+  };
+  V.notes = function () {
+    return profile('Notes',
+      '<div class="box"' + hs('n-biz') + '><div class="sec-h"><i style="background:#FAF7E6;color:#92400E;">✎</i><span class="grow">Business Notes</span><span class="pill">1</span></div>' +
+      '<div class="sec-sub"' + hs('n-every') + '>About the business itself rather than any one deal. Editable from every deal for this business.</div>' +
+      '<div class="rec" style="align-items:flex-start;"><span class="av">JL</span><div><b>Jordan Lee</b> <span class="muted">· Nov 24</span><div style="margin-top:2px;">Net 30. Send all invoices to ap@summitprops.example. Gate code at Oak Ave is 4412.</div></div><span class="grow"></span><span class="mb">Edit</span></div>' +
+      '<div style="margin-top:8px;"><span class="mb out">+ Add business note</span></div></div>' +
+      '<div class="box"' + hs('n-deal') + '><div class="sec-h"><i>🗒</i>Deal Notes</div><div class="sec-sub">Notes written on this business\'s contacts and on its deals, proposals, invoices and appointments.</div>' +
+      '<div class="rec"><span class="badge b-blue">DEAL #3599372</span><div>Marcus wants the hallway work done after 6 PM.</div></div></div>');
+  };
+  V.email = function () {
+    return profile('Email',
+      '<div class="box"><div class="sec-h"><i>✉</i>Email</div>' +
+      '<div class="rec"' + hs('em-contact') + '><span class="muted">▾</span><span class="av">MR</span><b>Marcus Reed</b> <span class="star">★</span><span class="muted">' + CONTACTS[0].e + '</span><span class="grow"></span><span class="muted">Updated Nov 23</span></div>' +
+      '<div style="padding-left:22px;margin-top:6px;"' + hs('em-records') + '>' +
+        '<div class="rec"><span class="muted">▸</span><b>Proposal #3609150</b><span class="muted">LATEST Following up on your proposal</span><span class="grow"></span><span class="muted">Nov 23</span></div>' +
+        '<div class="rec"><span class="muted">▸</span><b>Appointment</b><span class="muted">LATEST Reminder: your On-Site Estimate</span><span class="grow"></span><span class="muted">Nov 22</span></div>' +
+        '<div class="rec"><span class="muted">▸</span><b>Deal #3599372</b><span class="muted">LATEST We\'re working on your proposal!</span><span class="grow"></span><span class="muted">Nov 21</span></div>' +
+      '</div>' +
+      '<div class="rec" style="margin-top:6px;"><span class="muted">▸</span><span class="av">PN</span><b>Priya Natarajan</b><span class="grow"></span><span class="muted">Updated Nov 20</span></div>' +
+      '<div class="muted" style="margin-top:8px;font-size:9.5px;">Showing 1 to 6 of 6 emails</div></div>' +
+      '<div class="box"' + hs('em-appts') + '><div class="sec-h"><i>📅</i>Appointments tab, for comparison</div><div class="rec"><span class="badge b-green">SCHEDULED</span><b>On-Site Estimate #1057005</b><span class="muted">Marcus Reed · 22 Oak Ave</span></div><div class="mm-sub" style="margin-top:8px;">Upcoming Scheduled Jobs</div><div class="muted" style="margin-top:4px;">Scheduled work for this business, listed under its appointments.</div></div>');
+  };
+  V.newLead = function () {
+    var m = '<div class="mm"><div class="mm-h">New Lead <span>×</span></div><div class="mm-b" style="background:#F6F6F9;">' +
+      '<div class="box"><div class="sec-h"><i>👥</i>Customer Type</div><div class="ct-tiles"><div class="ct-tile">👤 Individual Customer</div><div class="ct-tile on"' + hs('nl-biz') + '>▦ Business</div></div>' +
+      '<div class="ct-pills" style="margin-top:8px;"' + hs('nl-mode') + '><span class="ct-pill on">Existing</span><span class="ct-pill">New</span></div>' +
+      '<div class="ff" style="margin-top:10px;"' + hs('nl-dd') + '><label>Business</label>' + B.legal + ' (' + B.dba + ') ▾</div></div>' +
+      '<div class="box"><div class="sec-h"><i style="background:#E6FAF0;color:#166534;">👤</i>Contact Information</div><div class="cbox"' + hs('nl-contact') + '><div><small>CONTACT</small><b>★ Marcus Reed</b></div><span class="lnk">Change</span></div></div>' +
+      '<div class="box"' + hs('nl-addr') + '><div class="sec-h"><i style="background:#FAF0E6;color:#C2410C;">📍</i>Job Address</div><div class="ff"><label>Addresses On File</label>+ Add New Address ▾</div><div class="opt-list"><div class="cur">+ Add New Address</div><div>22 Oak Ave, Canton, GA, 30115</div><div>418 River Rd, Canton, GA, 30114</div></div></div>' +
+      '</div></div>';
+    return frame('/', shell('Sales Pipeline', '<div class="ptitle">Sales Pipeline</div><div class="pcols">' + '<div class="pcol"></div><div class="pcol"></div><div class="pcol"></div><div class="pcol"></div>' + '</div>', m));
+  };
+  V.contactsList = function () {
+    var on = !!S.showBiz;
+    var rows = [['PN', 'Priya Natarajan', 'Google', '$0.00', B.dba], ['RA', 'Rosa Alvarez', 'Repeat Customer', '$320.00', ''], ['MR', 'Marcus Reed', 'Special Event', '$0.00', B.dba], ['TK', 'Tom Kline', 'Door Knocking', '$0.00', '']];
+    var page = '<div class="ptitle">Contacts</div><div class="toolbar"><span class="inp" style="width:140px;">Search contacts...</span><span class="inp">All Types ▾</span>' +
+      '<span class="tgl"' + hs('cl-toggle') + '><span class="sw' + (on ? ' on' : '') + '"></span>Show Business</span><span class="grow"></span><span class="mb pri">+ New Contact</span></div>' +
+      '<div class="box scroll-x" style="padding:6px 8px;"' + hs('cl-table') + '><table class="t"><thead><tr><th>Customer</th><th>Email</th><th>Source</th><th class="r">Balance</th><th>Created Date</th>' + (on ? '<th style="color:#5C53DC;">Business</th>' : '') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td><span class="av">' + r[0] + '</span>' + r[1] + '</td><td class="muted">' + r[1].split(' ')[0].toLowerCase() + '@example.com</td><td>' + r[2] + '</td><td class="r">' + r[3] + '</td><td>11/19/2026</td>' + (on ? '<td' + (r[4] ? ' style="color:#5C53DC;font-weight:600;"' : '') + '>' + (r[4] || '') + '</td>' : '') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+    return frame('/contacts', shell('Contacts', page));
+  };
+  V.archive = function () { return V.list({ archived: !!S.showArch }); };
+
+  /* ─────────────── Chapters & steps ─────────────── */
+  var CH = [
+    { id: 'idea', name: 'The big idea', color: '#E8E6FA' },
+    { id: 'find', name: 'Find it', color: '#FAF0E6' },
+    { id: 'profile', name: 'The profile', color: '#E6FAF0' },
+    { id: 'people', name: 'People', color: '#E6F3FA' },
+    { id: 'places', name: 'Places', color: '#FAF7E6' },
+    { id: 'activity', name: 'Activity', color: '#FAE6E6' },
+    { id: 'across', name: 'Across DripJobs', color: '#F0FAE6' },
+    { id: 'explain', name: 'Explain it', color: '#E6FAFA' }
+  ];
+
+  var STEPS = [
+    {
+      ch: 'idea', view: 'concept', title: 'What is a Business Entity?',
+      body: 'A <b>Business</b> is its own record in DripJobs for a commercial customer: a property manager, a general contractor, a healthcare facility, a retailer. It holds the company\'s details (a required <b>Legal Name</b>, plus an optional DBA, industry, email, phone and address), and <b>several Contacts</b> can be associated with it, one of them marked <b>Primary</b>. Deals, proposals, appointments, invoices and payments created for the business all show up together on its profile.',
+      looks: [
+        ['c-biz', 'The Business', 'The company itself: Legal Name, DBA, industry, one email, one phone, one address and one billing address.'],
+        ['c-contacts', 'Its people', 'Any number of Contacts can be associated. The ★ Primary is the default for communications.'],
+        ['c-addr', 'Its sites', 'Job Addresses are the places the business has work at, separate from the company\'s own address.'],
+        ['c-recs', 'Its work', 'Everything created for the Business collects on its profile, so the whole account is in one view.']
+      ],
+      why: 'Commercial accounts rarely come down to one person. A Business record keeps the account, everyone you deal with there, and all of its work and money in one place instead of spread across individual contacts.',
+      say: 'Think of a Business as the company folder. The people you talk to are Contacts inside it, and every deal, proposal and invoice for that company lands on the Business, so you can see the whole account at a glance.'
+    },
+    {
+      ch: 'find', view: 'pipeline', title: 'Where Businesses live',
+      body: 'Businesses has its own item in the <b>Sales</b> menu, right under Contacts. That\'s the home for every Business record in the account.',
+      target: { id: 'nav-businesses', label: 'Click me', prompt: 'Click <b>Businesses</b> in the sidebar, under SALES.', advance: true },
+      why: 'When a commercial customer calls, checking Businesses first tells you whether the company already exists before anyone creates a duplicate.',
+      say: 'All of your commercial accounts are under Sales, then Businesses, right below Contacts.'
+    },
+    {
+      ch: 'find', view: 'list', title: 'The Businesses list',
+      body: 'One row per Business: <b>Legal Name, DBA, Industry, Business Address, Primary Contact</b> (with their phone and email in the full table), <b>Balance</b> and Created Date. You can search, filter by industry, export, and create a Business directly with <b>+ New Business</b>.',
+      looks: [
+        ['l-cols', 'Columns at a glance', 'The Primary Contact column tells you who you usually talk to, and Balance shows what that business still owes.'],
+        ['l-industry', 'Industry filter', 'Narrow the list to one type of customer, for example Property Management or General Contractor.'],
+        ['l-archived', 'Show Archived', 'Archived businesses are hidden by default. Turn this on to see them again (more on archiving in chapter 7).'],
+        ['l-new', 'Export and + New Business', 'Export the list, or create a Business from here. You can also create one on the fly from New Lead and other forms.']
+      ],
+      target: { id: 'l-name', label: 'Open it', prompt: 'Click <b>' + B.legal + '</b> to open its profile.', advance: true },
+      why: 'This list is the commercial book of business: who the accounts are, who the main contact is, and what\'s owed, all on one screen.',
+      say: 'This is your list of commercial accounts. You can filter by industry, see who the primary contact is, and see each account\'s balance without opening anything.'
+    },
+    {
+      ch: 'profile', view: 'profileHead', title: 'The Business profile header',
+      body: 'The top of the profile shows the <b>Legal Name</b> as the title, the <b>DBA</b> underneath (with "shown on documents" when it prints on proposals and invoices), and chips for the industry, how many contacts are associated, and who the Primary is. The action buttons sit below.',
+      looks: [
+        ['h-name', 'Legal Name and DBA', 'The DBA line says "shown on documents" when Display DBA on Documents is turned on in Edit Business.'],
+        ['h-chips', 'Quick facts', 'Industry, number of associated contacts, and the Primary Contact\'s name.'],
+        ['h-call', 'Call Business', 'Dials the Business\'s own phone, not the Primary Contact\'s.'],
+        ['h-view', 'View Primary Contact', 'Jumps to the Primary Contact\'s own record when you need to reach the person.']
+      ],
+      heads: 'Users sometimes expect <b>Call Business</b> to ring their main contact. It calls the business phone on file. To reach the person, use View Primary Contact.',
+      why: 'The header answers "who is this company and who do we talk to" before you scroll at all.',
+      say: 'The top of the page is the company\'s ID card: its legal name, the name it goes by, its industry, and who your main contact is.'
+    },
+    {
+      ch: 'profile', view: 'profileHead', title: 'The three money cards',
+      body: 'Three cards summarize the account\'s money, using the tooltip definitions from the app:',
+      looks: [
+        ['m-open', 'Open Balance', 'What is still owed: every invoice raised for this business, less what has been paid. Voided invoices are excluded.'],
+        ['m-life', 'Lifetime Revenue', 'Total of every invoice raised for this business, whether paid or not. Voided invoices are excluded.'],
+        ['m-unpaid', 'Unpaid Invoices', 'How many of this business\'s invoices still have a balance.']
+      ],
+      heads: 'These figures cover <b>invoices billed under this Business only</b>. A contact\'s personal invoices stay on that contact\'s record, so a contact\'s numbers and the business\'s numbers won\'t always match. That is expected.',
+      why: 'Owners and office managers can see what a commercial customer owes and is worth without running a report.',
+      say: 'Open Balance is what\'s still owed across this company\'s invoices, Lifetime Revenue is everything you\'ve invoiced them, and Unpaid Invoices counts the ones with a balance left. Voided invoices don\'t count toward any of them.'
+    },
+    {
+      ch: 'profile', view: 'entity', title: 'Entity fields: one of each',
+      body: 'The Information tab opens with <b>Entity Fields</b>: Legal Name, DBA, Industry, Display DBA on Documents, Email and Phone, then the Address. A Business has <b>exactly one</b> Email, Phone, Address and Billing Address on file. They\'re read-only here and changed with <b>Edit Business</b>.',
+      looks: [
+        ['f-legal', 'Legal Name', 'The registered name of the company. It\'s the only required business field.'],
+        ['f-display', 'Display DBA on Documents', 'When Enabled, proposals and invoices show the DBA instead of the Legal Name.'],
+        ['f-address', 'Also the billing address', 'This tag means the billing address is the same as the business address.'],
+        ['f-note', 'The one-of-each rule', 'Need a second phone or email? Those belong on Contacts. Need another site? That\'s a Job Address.']
+      ],
+      target: { id: 'h-edit', label: 'Click me', prompt: 'Click <b>Edit Business</b> to see where these are changed.', advance: true },
+      why: 'One set of company details means proposals, invoices and the whole team use the same information.',
+      say: 'The company has one main email, phone and address. If you have more people, add them as contacts. If you work at more locations, add them as job addresses.'
+    },
+    {
+      ch: 'profile', view: 'editModal', title: 'Edit Business',
+      body: 'Edit Business holds <b>Business Details</b> (Legal Name, DBA, the Display DBA toggle, Industry, Business Email and Phone), the <b>Address</b> (Street, Address Line 2, City, State, ZIP) and the <b>Billing Address</b>.',
+      looks: [
+        ['e-legal', 'Legal Name *', 'Required. Use the registered entity name, for example "Acme Commercial Painting Group LLC".'],
+        ['e-display', 'Display DBA on customer-facing documents', 'Turn this on and proposals and invoices show the DBA, the name the customer knows.'],
+        ['e-industry', 'Industry', 'Pick from the list (for example Property Management, General Contractor, Healthcare Facility). It powers the Industry filter on the Businesses list.'],
+        ['e-billing', 'Billing Address: Same as Address', 'On by default. Turn it off to enter a separate billing address, for example an accounts payable office.']
+      ],
+      why: 'Getting the Legal Name and DBA right up front means documents go out with the name the customer expects.',
+      say: 'If you want your proposals and invoices to show the name your customer goes by, add it as the DBA and turn on Display DBA on customer-facing documents.'
+    },
+    {
+      ch: 'people', view: 'contacts', title: 'Associated Contacts',
+      body: 'Further down the Information tab, <b>Associated Contacts</b> lists everyone tied to this Business. One is the <b>Primary</b> (★), the default for communications. <b>Make Primary</b> moves the star to someone else, and <b>Remove</b> takes a contact off this Business.',
+      looks: [
+        ['c-star', '★ Primary Contact', 'The default for communications. Exactly one contact holds the star.'],
+        ['c-make', 'Make Primary', 'Moves the star to this contact, for example when the property manager changes.'],
+        ['c-remove', 'Remove', 'Takes the contact off this Business.'],
+        ['c-figs', 'Per-contact figures', 'Unpaid, Open Balance and Lifetime for this Business\'s invoices billed to each contact. The rows add up to the money cards above.']
+      ],
+      why: 'You can see exactly who you deal with at the company and which of them the money is tied to.',
+      say: 'Everyone you work with at the company is listed here. The star marks your main contact, and you can move it with Make Primary any time.'
+    },
+    {
+      ch: 'people', view: 'assocAdd', title: 'Associate Contact vs. Add Contact',
+      body: 'Two buttons, two jobs. <b>Associate Contact</b> searches contacts already in DripJobs and links one to this Business. <b>+ Add Contact</b> creates a brand new contact (First Name, Last Name and Lead Source are required) and attaches it to this Business in one step.',
+      looks: [
+        ['m-search', 'Associate: search first', 'Type a name or email and pick the existing contact.'],
+        ['m-source', 'Add: Lead Source is required', 'Same as any new contact, so lead source reporting stays accurate.'],
+        ['m-attach', 'Attached on save', '"Creates a new contact and attaches it to" this Business.']
+      ],
+      heads: 'Search with <b>Associate Contact</b> before using Add Contact. If the person is already in DripJobs, adding them again creates a duplicate contact.',
+      why: 'Linking people the right way keeps each person as one record and puts them under the right company.',
+      say: 'If they\'re already in DripJobs, associate them. If they\'re brand new, add them right from the Business so they\'re linked from day one.'
+    },
+    {
+      ch: 'people', view: 'contactRecord', title: 'From the contact\'s side',
+      body: 'Open any associated contact and the <b>Business</b> section on their Information tab shows the <b>Associated Business</b>, with Make Primary and Remove. The contact\'s own money cards cover <b>personal invoices only</b>.',
+      looks: [
+        ['r-biz', 'Associated Business', 'The business this contact belongs to, linked straight to its profile.'],
+        ['r-move', 'Moving a contact', 'To move this contact to a different business, Remove here first, then pick the new one.'],
+        ['r-personal', 'Personal invoices only', 'Invoices billed under a Business appear on that Business, not on the contact.']
+      ],
+      heads: '"Why doesn\'t this invoice show on my contact?" is the most likely question you\'ll get. If it was billed under a Business, it lives on the Business.',
+      target: { id: 'r-link', label: 'Click me', prompt: 'Click <b>' + B.legal + '</b> to jump back to the Business.', advance: true },
+      why: 'Users can move between a person and their company in one click, and both records agree on who belongs where.',
+      say: 'Priya\'s page shows she\'s with Summit. Anything billed to Summit shows on Summit\'s page. Her own page keeps only invoices billed to her personally.'
+    },
+    {
+      ch: 'places', view: 'addresses', title: 'Job Addresses',
+      body: '<b>Job Addresses</b> are the sites this Business has work at, separate from the company\'s own address. They <b>populate the Job Address dropdown</b> when creating Deals, Proposals, Appointments and Invoices. One can be starred as the primary job address.',
+      looks: [
+        ['a-primary', '★ Primary job address', 'The main site for this business.'],
+        ['a-sub', 'Where they show up', 'In the Job Address dropdown on New Lead, New Appointment, New Proposal and Create Invoice.'],
+        ['a-add', '+ Add Address', 'Opens Add Job Address: an optional Label, a required Street, then Line 2, City, State and ZIP.']
+      ],
+      target: { id: 'a-add', label: 'Try it', prompt: 'Click <b>+ Add Address</b> to see the form.', advance: false, done: 'Add Job Address is open. Give each site a <b>Label</b> (like "North Campus") so the whole team knows which property is which.' },
+      why: 'Property managers and GCs work at many sites. Saving each one once means nobody retypes it, and every job lands at the right address.',
+      say: 'Your office address stays on the Business. Each property you work at goes in Job Addresses, so next time you just pick it from the list.'
+    },
+    {
+      ch: 'activity', view: 'tabsOverview', title: 'Everything in one place: the tabs',
+      body: 'Past Information, the profile has a tab for each kind of record: <b>Deals, Proposals, Change Orders, Appointments, Invoices, Payments, Tasks, Notes, Attachments, Email</b> and <b>Text</b>. Each shows only what was created for this Business, with a count.',
+      looks: [
+        ['tab-deals', 'Deals, Proposals, Change Orders', 'The sales side of the account, with status, contact and job address on each row.'],
+        ['tab-appointments', 'Appointments', 'Appointments, plus an Upcoming Scheduled Jobs section for booked work.'],
+        ['tab-invoices', 'Invoices and Payments', 'Every invoice and payment raised for this Business.'],
+        ['tab-email', 'Email and Text', 'Messages grouped by contact, then by the record they were about.']
+      ],
+      heads: 'A contact\'s <b>personal</b> records stay on their contact page. The empty tabs in the app say so: "A Contact\'s own personal records stay on their contact page."',
+      target: { id: 'tab-notes', label: 'Click me', prompt: 'Click the <b>Notes</b> tab.', advance: true },
+      why: 'Anyone picking up the account (sales, office or production) can see the full history without hunting through each contact.',
+      say: 'Every tab on the Business shows just this company\'s work: its deals, appointments, invoices, messages and notes.'
+    },
+    {
+      ch: 'activity', view: 'notes', title: 'Business Notes vs. Deal Notes',
+      body: 'The Notes tab has two sections. <b>Business Notes</b> are about the business itself rather than any one deal, and they\'re <b>editable from every deal for this business</b>. <b>Deal Notes</b> collects notes written on the business\'s contacts and on its deals, proposals, invoices and appointments.',
+      looks: [
+        ['n-biz', 'Business Notes', 'Payment rules, billing instructions, site or access details: anything true of the business rather than of one deal.'],
+        ['n-every', 'Shared across deals', 'A Business Note can be read and edited from any deal for this business, so it follows the account.'],
+        ['n-deal', 'Deal Notes', 'The notes already written on individual deals and records, collected in one list.']
+      ],
+      why: 'Account-wide rules ("Net 30", "send invoices to AP", gate codes) get written once and seen on every job, instead of being re-typed or lost on an old deal.',
+      say: 'Put anything that\'s true for the whole account in Business Notes, like "Net 30, send invoices to accounts payable" or the gate code. It shows up on every deal for that business.'
+    },
+    {
+      ch: 'activity', view: 'email', title: 'Email, Text and Appointments',
+      body: 'The <b>Email</b> and <b>Text</b> tabs group messages <b>by contact</b>, then <b>by the record</b> each thread was about (a proposal, an appointment, a deal), with the latest message shown. <b>Appointments</b> lists appointments for the business, plus <b>Upcoming Scheduled Jobs</b>.',
+      looks: [
+        ['em-contact', 'Grouped by contact', 'Expand a contact to see their threads. The ★ marks the Primary.'],
+        ['em-records', 'Then by record', 'Each thread is labeled with the proposal, appointment or deal it belongs to.'],
+        ['em-appts', 'Appointments tab', 'Appointments for the business, and an Upcoming Scheduled Jobs section for booked work.']
+      ],
+      why: 'When a customer says "I never got that", you can check what went to whom, and about what, from one place.',
+      say: 'Every email and text to anyone at the company is on the Business, grouped by person and by what it was about.'
+    },
+    {
+      ch: 'across', view: 'newLead', title: 'Creating work for a Business',
+      body: '<b>New Lead, New Appointment, New Proposal</b> and <b>Create Invoice</b> all let you pick <b>Business</b> as the customer type, then choose <b>Existing</b> to select one or <b>New</b> to create it on the spot. The DJ brush-up module <i>Adding a New Lead</i> covers this flow question by question.',
+      looks: [
+        ['nl-biz', 'Customer Type: Business', 'Choose this for any commercial customer.'],
+        ['nl-mode', 'Existing or New', 'Existing searches Businesses already in DripJobs. New opens the business fields with a required Legal Name.'],
+        ['nl-dd', 'Listed as Legal Name (DBA)', 'Businesses appear in the dropdown by Legal Name with the DBA in parentheses, so either name finds it.'],
+        ['nl-contact', 'Primary fills in', 'The ★ Primary Contact fills in automatically. Use Change to pick a different contact.'],
+        ['nl-addr', 'Addresses On File', 'The Business\'s Job Addresses are ready to pick, or choose + Add New Address.']
+      ],
+      why: 'New work attaches to the right company from the first click, so the profile stays complete without cleanup later.',
+      say: 'When you start a lead, proposal, appointment or invoice for a company, choose Business, then Existing. The main contact and their job sites fill in for you.'
+    },
+    {
+      ch: 'across', view: 'pipeline', title: 'Spotting Businesses on the pipeline',
+      body: 'Deal cards for a Business show a small <b>building icon</b> next to the contact. Hover it to see the business name, click it to open the Business profile. The release notes say calendar tiles show the same Business icon.',
+      target: { id: 'biz-icon', label: 'Click me', prompt: 'Click the <b>building icon</b> on the Oak Ave Hallways card.', advance: false, done: 'In the app, this opens Summit Property Group LLC\'s Business profile. Hovering shows the business name first.' },
+      why: 'Anyone scanning the pipeline can tell commercial deals apart at a glance and jump straight to the account.',
+      say: 'See the little building on the card? That means it\'s a business deal. Click it to open the company.'
+    },
+    {
+      ch: 'across', view: 'contactsList', title: 'Show Business on the Contacts list',
+      body: 'The Contacts list has a <b>Show Business</b> toggle. Turn it on and a <b>BUSINESS</b> column appears, showing the DBA of each contact\'s business.',
+      target: { id: 'cl-toggle', label: 'Turn it on', prompt: 'Click the <b>Show Business</b> toggle.', advance: false, rerender: 'showBiz', done: 'The <b>BUSINESS</b> column now shows each contact\'s business, displayed by its DBA. Contacts with no business stay blank.' },
+      why: 'Great for answering "who do we know at that company?" without opening every contact.',
+      say: 'On your Contacts list, flip on Show Business and you\'ll see which company each person belongs to.'
+    },
+    {
+      ch: 'across', view: 'archive', title: 'Archive vs. Delete',
+      body: 'A Business with <b>open deals, invoices, or jobs can be archived but not deleted</b>. Archive is in the row\'s Actions on the Businesses list and in the profile header. Archived businesses drop out of the list until you turn on <b>Show Archived</b>.',
+      looks: [
+        ['l-arch', 'Archive', 'Available from the list row or the profile header. Use it for accounts you\'re done working with.'],
+        ['l-archived', 'Show Archived', 'Brings archived businesses back into view on the list.']
+      ],
+      target: { id: 'l-archived', label: 'Try it', prompt: 'Click <b>Show Archived</b>.', advance: false, rerender: 'showArch', done: 'Archived businesses now appear in the list (shown faded here).' },
+      heads: 'If a user says "I can\'t delete this business", check for open deals, invoices or jobs. Those keep it from being deleted. Archive it instead.',
+      why: 'Open work stays attached to the company it belongs to, and the list stays clean.',
+      say: 'You can\'t delete a business that still has open deals, invoices or jobs. Archive it instead: it drops off your list, and Show Archived brings it back whenever you need it.'
+    },
+    { ch: 'explain', view: 'wrap', title: 'Explain it with confidence' }
+  ];
+
+  /* ─────────────── State ─────────────── */
+  var KEY = 'djBrushUp.businessEntity';
+  var S = { i: 0, visited: {}, active: null, done: false, showBiz: false, showArch: false, addrModal: false };
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ i: S.i, visited: S.visited })); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ─────────────── Start screen ─────────────── */
+  $('outline').innerHTML = CH.map(function (c, k) {
+    var n = STEPS.filter(function (s) { return s.ch === c.id; }).length;
+    return '<li><b style="background:' + c.color + '">' + (k + 1) + '</b>' + c.name + '<span>' + (c.id === 'explain' ? 'Cheat sheet' : n + (n === 1 ? ' step' : ' steps')) + '</span></li>';
+  }).join('');
+  (function () {
+    var saved = load();
+    if (saved.visited) S.visited = saved.visited;
+    if (typeof saved.i === 'number' && saved.i > 0 && saved.i < STEPS.length) {
+      $('btnResume').classList.remove('hidden');
+      $('btnResume').textContent = 'Resume at step ' + (saved.i + 1);
+      $('btnResume').onclick = function () { go(saved.i); };
+    }
+  })();
+  $('btnStart').onclick = function () { go(0); };
+  $('btnJumpWrap').onclick = function () { go(STEPS.length - 1); };
+
+  function show(tour) {
+    $('screenStart').classList.toggle('hidden', tour);
+    $('screenTour').classList.toggle('hidden', !tour);
+  }
+
+  function go(i) {
+    S.i = Math.max(0, Math.min(STEPS.length - 1, i));
+    S.active = null; S.done = false; S.showBiz = false; S.showArch = false; S.addrModal = false;
+    S.visited[S.i] = true;
+    save();
+    show(true);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function chapterIndex(id) { for (var k = 0; k < CH.length; k++) if (CH[k].id === id) return k; return 0; }
+
+  function renderChapters() {
+    var cur = STEPS[S.i].ch;
+    $('chapters').innerHTML = CH.map(function (c) {
+      var idxs = []; STEPS.forEach(function (s, k) { if (s.ch === c.id) idxs.push(k); });
+      var all = idxs.every(function (k) { return S.visited[k]; });
+      return '<button class="ch-chip' + (c.id === cur ? ' active' : '') + '" style="background:' + c.color + '" data-go="' + idxs[0] + '">' +
+        (all && c.id !== cur ? '<span class="ck">' + I.check + '</span>' : '') + c.name + '</button>';
+    }).join('');
+    var a = $('chapters').querySelector('.active');
+    if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    $('bar').style.width = ((S.i + 1) / STEPS.length * 100) + '%';
+  }
+
+  function render() {
+    renderChapters();
+    var st = STEPS[S.i];
+    if (st.view === 'wrap') { $('stepHost').innerHTML = wrapHtml(); bindCopy(); return; }
+    var ch = CH[chapterIndex(st.ch)];
+    var n = STEPS.length - 1;
+
+    var html = '<div class="step"><div class="stage"><div id="mock">' + V[st.view]() + '</div><div class="mock-caption">Sample data. Click the numbered markers to look closer.</div></div>' +
+      '<div class="panel" id="panel">' +
+      '<div class="p-eyebrow"><span>' + (chapterIndex(st.ch) + 1) + ' · ' + ch.name + '</span><span>Step ' + (S.i + 1) + ' of ' + n + '</span></div>' +
+      '<h2 class="p-title">' + esc(st.title) + '</h2><div class="p-body">' + st.body + '</div>';
+
+    if (st.target) {
+      html += '<div class="p-sec" id="turnBox">' + (S.done
+        ? '<div class="alert alert--success">' + I.ok + '<div><div class="alert-title">Nice.</div>' + (st.target.done || 'Done.') + '</div></div>'
+        : '<div class="turn">' + I.cursor + '<div><b>Your turn:</b> ' + st.target.prompt + '</div><button id="showMe">Show me</button></div>') + '</div>';
+    }
+    if (st.looks && st.looks.length) {
+      html += '<div class="p-sec"><div class="p-label">' + I.eye.replace('<svg', '<svg width="14" height="14"') + 'Look closer</div><div class="looks">' +
+        st.looks.map(function (l, k) {
+          return '<button class="look' + (S.active === l[0] ? ' on' : '') + '" data-look="' + l[0] + '"><span class="n">' + (k + 1) + '</span><span><span class="t">' + esc(l[1]) + '</span><span class="d">' + esc(l[2]) + '</span></span><span class="chev">›</span></button>';
+        }).join('') + '</div></div>';
+    }
+    html += '<div class="p-sec"><div class="alert alert--info">' + I.info + '<div><div class="alert-title">Why it matters</div>' + st.why + '</div></div></div>';
+    if (st.heads) html += '<div class="p-sec"><div class="alert alert--warn">' + I.warn + '<div><div class="alert-title">Heads up</div>' + st.heads + '</div></div></div>';
+    html += '<div class="p-sec"><div class="p-label">' + I.quote.replace('<svg', '<svg width="14" height="14"') + 'Say it to a customer</div><div class="say"><q>' + esc(st.say) + '</q><div class="say-foot"><button class="copy" data-copy="' + esc(st.say) + '">Copy</button></div></div></div>';
+
+    var nextLabel = S.i === n - 1 ? 'Finish: cheat sheet →' : 'Next →';
+    var pulseNext = !st.target || S.done || !st.target.advance;
+    html += '<div class="p-nav"><button class="btn btn-outline" id="btnBack"' + (S.i === 0 ? ' disabled' : '') + '>← Back</button><span class="kbd"><kbd>←</kbd> <kbd>→</kbd> to move</span>' +
+      '<button class="btn btn-primary' + (st.target && S.done ? ' pulse' : '') + '" id="btnNext">' + (st.target && st.target.advance && !S.done ? 'Skip →' : nextLabel) + '</button></div>';
+    html += '</div></div>';
+    $('stepHost').innerHTML = html;
+    if (st.target && st.target.advance && !S.done) { $('btnNext').classList.remove('btn-primary'); $('btnNext').classList.add('btn-outline'); }
+    void pulseNext;
+    decorate();
+    bindCopy();
+  }
+
+  function decorate() {
+    var st = STEPS[S.i], mock = $('mock');
+    var onTab = mock.querySelector('.ptab.on');
+    if (onTab && onTab.parentElement) onTab.parentElement.scrollLeft = Math.max(0, onTab.offsetLeft - 40);
+    (st.looks || []).forEach(function (l, k) {
+      var el = mock.querySelector('[data-hs="' + l[0] + '"]');
+      if (!el) return;
+      el.classList.add('hs-beacon');
+      if (S.active === l[0]) el.classList.add('hl');
+      var b = document.createElement('span');
+      b.className = 'bn'; b.textContent = k + 1; b.setAttribute('data-look', l[0]); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      b.setAttribute('aria-label', 'Look closer: ' + l[1]);
+      el.appendChild(b);
+    });
+    if (st.target) {
+      var t = mock.querySelector('[data-hs="' + st.target.id + '"]');
+      if (t) {
+        t.classList.add('hs-target');
+        t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0');
+        if (S.done) t.classList.add('done');
+        else { var tag = document.createElement('span'); tag.className = 'tgt-tag'; tag.textContent = st.target.label; t.appendChild(tag); }
+      }
+    }
+  }
+
+  function setActive(id) {
+    S.active = S.active === id ? null : id;
+    var mock = $('mock');
+    mock.querySelectorAll('.hs-beacon').forEach(function (el) { el.classList.toggle('hl', el.getAttribute('data-hs') === S.active); });
+    document.querySelectorAll('#panel .look').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-look') === S.active); });
+    if (S.active && window.innerWidth < 980) {
+      var item = document.querySelector('#panel .look[data-look="' + S.active + '"]');
+      if (item) item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function hitTarget() {
+    var st = STEPS[S.i];
+    if (!st.target || S.done) return;
+    if (st.target.advance) { go(S.i + 1); return; }
+    S.done = true;
+    if (st.target.rerender) S[st.target.rerender] = true;
+    if (st.view === 'addresses') S.addrModal = true;
+    var keep = S.active;
+    render();
+    S.active = keep;
+  }
+
+  function bindCopy() {
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.onclick = function () {
+        var txt = b.getAttribute('data-copy');
+        var ok = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = b.getAttribute('data-label') || 'Copy'; b.classList.remove('done'); }, 1600); };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+        } catch (e) {}
+      };
+    });
+  }
+
+  /* ─────────────── Wrap-up ─────────────── */
+  var PITCH = 'A Business is a record for a commercial customer, like a property manager or general contractor. It holds the company\'s legal name, the name it goes by, and one main phone, email and address. Everyone you work with there is a Contact under it, with one marked Primary, and each property you work at is saved as a Job Address. Every deal, proposal, appointment, invoice, payment, note and message for that company shows up on the Business, with Open Balance and Lifetime Revenue at the top, so you can see the whole account in one place.';
+  var FAQ = [
+    ['"Why doesn\'t this invoice show on my contact\'s page?"', 'Invoices billed under a Business appear on that <b>Business</b>. A contact\'s money cards and tabs cover their <b>personal</b> invoices only. Open the Business (Sales › Businesses, or the building icon on the deal card).'],
+    ['"Why can\'t I delete this business?"', 'A Business with <b>open deals, invoices, or jobs can be archived but not deleted</b>. Use Archive from the profile header or the list. Show Archived on the Businesses list brings it back into view.'],
+    ['"Our proposals show the wrong company name."', 'Open the Business, click <b>Edit Business</b>, add the name they go by as the <b>DBA</b>, and turn on <b>Display DBA on customer-facing documents</b>. Proposals and invoices will then show the DBA.'],
+    ['"Call Business rang the office, not my contact."', 'That\'s by design: <b>Call Business</b> calls the Business\'s own phone. Use <b>View Primary Contact</b> (or the contact\'s row) to reach the person.'],
+    ['"How do I move a contact to a different company?"', 'On the contact\'s Information tab, in the Business section, click <b>Remove</b> first, then pick the new business.'],
+    ['"Can a business have more than one phone, email or address?"', 'The Business keeps <b>exactly one</b> Email, Phone, Address and Billing Address. Add extra people as <b>Contacts</b> (each with their own email and phone) and extra sites as <b>Job Addresses</b>. A separate billing address is set in Edit Business by turning off Same as Address.'],
+    ['"The business balance doesn\'t match my contact\'s balance."', 'They measure different things. The Business cards cover invoices billed under the Business, and voided invoices are excluded. The contact cards cover personal invoices only. In Associated Contacts, each contact\'s row figures add up to the Business cards.'],
+    ['"Where do I put the gate code / net 30 terms?"', 'In the Business\'s <b>Notes</b> tab, under <b>Business Notes</b>. They\'re about the business rather than one deal and are editable from every deal for that business.']
+  ];
+  var CHEAT = [
+    ['Where is it?', 'Sales › Businesses (right below Contacts)'],
+    ['Required to create', 'Legal Name (plus Lead Source on any new contact)'],
+    ['One of each', 'Email, Phone, Address and Billing Address per Business'],
+    ['Many of each', 'Contacts (one ★ Primary) and Job Addresses (one ★ primary)'],
+    ['Customer-facing name', 'DBA, when Display DBA on Documents is on'],
+    ['Money cards', 'Open Balance, Lifetime Revenue, Unpaid Invoices: Business invoices only, voided excluded'],
+    ['Profile tabs', 'Information, Deals, Proposals, Change Orders, Appointments, Invoices, Payments, Tasks, Notes, Attachments, Email, Text'],
+    ['Create work for it', 'New Lead, New Appointment, New Proposal, Create Invoice › Business › Existing or New'],
+    ['Spot it', 'Building icon on pipeline cards and calendar tiles; Show Business toggle on Contacts'],
+    ['Can\'t delete?', 'Open deals, invoices or jobs: archive instead']
+  ];
+  function wrapHtml() {
+    return '<div class="wrapup">' +
+      '<div class="wu-hero"><div class="ic">' + I.grad + '</div><div><h2>You\'ve covered Business Entity end to end.</h2><p>Here\'s everything you need on one page to explain it, show its value, and answer the questions users ask most. Bookmark it for your next call.</p></div></div>' +
+      '<div class="wu-card"><h3><i style="background:#E8E6FA;color:#5C53DC;">⏱</i>Explain it in 30 seconds</h3><div class="say"><q>' + esc(PITCH) + '</q><div class="say-foot"><button class="copy" data-copy="' + esc(PITCH) + '">Copy explanation</button></div></div></div>' +
+      '<div class="wu-grid">' +
+        '<div class="wu-card"><h3><i style="background:#E6FAFA;color:#0E7490;">★</i>Why it matters to a user</h3><ol class="steps-list">' +
+          '<li><span><b>One view of the account.</b> Deals, proposals, appointments, invoices, payments, notes and messages for the company in one profile.</span></li>' +
+          '<li><span><b>Many people, one company.</b> Several contacts under one business, with a Primary for communications.</span></li>' +
+          '<li><span><b>Money at a glance.</b> Open Balance, Lifetime Revenue and Unpaid Invoices on the profile and a Balance column on the list.</span></li>' +
+          '<li><span><b>The right name on documents.</b> Legal Name for records, DBA on proposals and invoices when they want it.</span></li>' +
+          '<li><span><b>Sites saved once.</b> Job Addresses fill the Job Address dropdown on every new lead, proposal, appointment and invoice.</span></li>' +
+          '<li><span><b>Account-wide notes.</b> Business Notes follow every deal for the business.</span></li>' +
+        '</ol></div>' +
+        '<div class="wu-card"><h3><i style="background:#F0FDF4;color:#166534;">✓</i>Cheat sheet</h3><table class="cheat">' + CHEAT.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table></div>' +
+      '</div>' +
+      '<div class="wu-card faq"><h3><i style="background:#FFFBEB;color:#92400E;">?</i>Questions users ask, and how to answer</h3>' + FAQ.map(function (f, k) { return '<details' + (k === 0 ? ' open' : '') + '><summary>' + esc(f[0]) + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div>' +
+      '<div class="wu-card"><h3><i style="background:#E6F3FA;color:#075985;">🧭</i>Walking a user through it live</h3><ol class="steps-list">' +
+        '<li><span>Open <b>Sales › Businesses</b> and find (or create) their company. Confirm the <b>Legal Name</b>, add the <b>DBA</b>, and decide whether to <b>display the DBA on documents</b>.</span></li>' +
+        '<li><span>In <b>Associated Contacts</b>, <b>Associate</b> people already in DripJobs and <b>Add</b> new ones. Star the main person with <b>Make Primary</b>.</span></li>' +
+        '<li><span>Add each property under <b>Job Addresses</b> with a clear Label.</span></li>' +
+        '<li><span>Show them how new work attaches: <b>New Lead › Business › Existing</b>, and point out the building icon on the card afterward.</span></li>' +
+        '<li><span>Finish on the profile: the money cards, the tabs, and <b>Business Notes</b> for account-wide rules.</span></li>' +
+      '</ol></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">' +
+        '<button class="btn btn-outline" id="wrapBack">← Back to the last step</button>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn btn-outline" id="wrapRestart">Restart walkthrough</button><a class="btn btn-primary" href="../../index.html#resources">Back to DJ brush-up</a></div>' +
+      '</div></div>';
+  }
+
+  /* ─────────────── Events ─────────────── */
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-go]');
+    if (chip) { go(+chip.getAttribute('data-go')); return; }
+    if (e.target.closest('#btnNext')) { go(S.i + 1); return; }
+    if (e.target.closest('#btnBack')) { go(S.i - 1); return; }
+    if (e.target.closest('#wrapBack')) { go(S.i - 1); return; }
+    if (e.target.closest('#wrapRestart')) { S.visited = {}; go(0); return; }
+    if (e.target.closest('#showMe')) {
+      var t = document.querySelector('#mock .hs-target');
+      if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.animate && t.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 500 }); }
+      return;
+    }
+    var look = e.target.closest('[data-look]');
+    if (look) { e.stopPropagation(); setActive(look.getAttribute('data-look')); return; }
+    if (e.target.closest('#mock .hs-target')) { hitTarget(); return; }
+    var beacon = e.target.closest('#mock .hs-beacon');
+    if (beacon) setActive(beacon.getAttribute('data-hs'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('screenTour').classList.contains('hidden')) return;
+    var el = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && el.closest) {
+      if (el.closest('#mock .hs-target') && el.classList.contains('hs-target')) { e.preventDefault(); hitTarget(); return; }
+      if (el.classList && el.classList.contains('bn')) { e.preventDefault(); setActive(el.getAttribute('data-look')); return; }
+    }
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' && S.i < STEPS.length - 1) go(S.i + 1);
+    if (e.key === 'ArrowLeft' && S.i > 0) go(S.i - 1);
+  });
+})();
+</script>
+</body>
+</html>
